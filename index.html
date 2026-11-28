@@ -155,6 +155,7 @@ body::after{
 .search-drop .head{padding:12px 13px 10px}
 .search-drop .qtxt{font-size:.86rem;line-height:1.5}
 .search-drop .qtxt .no{font-size:.78rem}
+.search-drop mark.hl{background:linear-gradient(135deg,rgba(231,201,138,.32),rgba(231,201,138,.16));color:#fff;border:1px solid rgba(231,201,138,.45);border-radius:5px;padding:0 3px;margin:0 1px}
 .search-drop .badges{margin-top:8px;gap:5px}
 .search-drop .badge{font-size:.68rem;padding:2px 8px}
 .search-drop .ans-pair{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;padding:2px 9px;border-radius:8px;color:#d8fff1;background:rgba(95,214,176,.18);border:1px solid rgba(168,240,216,.45)}
@@ -444,11 +445,18 @@ function matchKw(it, kw){
   if(it.q.toLowerCase().includes(kw)) return true;
   return it.opts.some(o=>o.text.toLowerCase().includes(kw));
 }
-function optsHtml(it){
+function escHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hl(text, kw){
+  const safe = escHtml(text);
+  if(!kw) return safe;
+  const k = escHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp('('+k+')','gi'), '<mark class="hl">$1</mark>');
+}
+function optsHtml(it, kw){
   return it.opts.map(o=>{
     const cls = o.correct ? 'opt right' : 'opt';
     const rw = o.reward ? ('<span class="rw'+(isBad(o.reward)?' bad':'')+'">'+o.reward+'</span>') : '';
-    return '<div class="'+cls+'"><span class="lab">'+o.label+'</span><span class="txt">'+o.text+'</span>'+rw+'</div>';
+    return '<div class="'+cls+'"><span class="lab">'+o.label+'</span><span class="txt">'+hl(o.text, kw)+'</span>'+rw+'</div>';
   }).join('');
 }
 function renderDrop(){
@@ -467,9 +475,9 @@ function renderDrop(){
       return '<span class="ans-pair'+(bad?' bad':'')+'"><b>'+o.label+'</b>'+(rw?'<em class="sep"></em>':'')+rw+'</span>';
     }).join('') || '<span class="badge none">无奖励</span>';
     return '<div class="card" data-id="'+it.id+'">'
-      + '<div class="head"><div class="qtxt"><span class="no">'+no+'</span><span>'+stripNo(it.q)+'</span></div>'
+      + '<div class="head"><div class="qtxt"><span class="no">'+no+'</span><span>'+hl(stripNo(it.q), kw)+'</span></div>'
       + '<div class="badges">'+ansPairs+'<span class="more">查看完整答案<svg viewBox="0 0 24 24" fill="none" stroke="#cfeee6" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></div></div>'
-      + '<div class="body"><div class="opts">'+optsHtml(it)+'</div></div></div>';
+      + '<div class="body"><div class="opts">'+optsHtml(it, kw)+'</div></div></div>';
   }).join('');
   positionDrop(); drop.classList.add('show');
 }
