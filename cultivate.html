@@ -371,7 +371,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
         <label>修炼速度</label>
         <div class="inp-wrap">
           <input id="speed" type="number" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
-          <div class="ph"><span class="ph-txt">可手动输入，改加成后自动更新</span></div>
+          <div class="ph"><span class="ph-txt">手动输入，默认值 1</span></div>
         </div>
       </div>
       <div class="field">
@@ -542,7 +542,7 @@ function refreshBonus(){
   bonusTot.textContent="+"+p+"%";
   speedSub.textContent="基础 1 + 加成 "+p+"%";
   var box=speedInput.value.trim();
-  speedView.textContent=box!==""?box:Math.round(derivedSpeed()*100)/100;
+  speedView.textContent=box!==""?box:1;
   return p;
 }
 
@@ -584,7 +584,7 @@ function fmtDate(ts){
 function calc(){
   var r=REALMS[state.level-1],p=state.phase;
   var box=parseFloat(speedInput.value);
-  var v=(isNaN(box)||box<=0)?derivedSpeed():box;
+  var v=(isNaN(box)||box<=0)?1:box;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
   var current=r.th[p]+x;
   var next=REALMS[state.level]||null;
