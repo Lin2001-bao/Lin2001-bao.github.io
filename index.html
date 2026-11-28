@@ -111,8 +111,8 @@ body::after{
 .nav .ar{flex:0 0 auto;color:rgba(231,201,138,.9);font-size:1rem}
 .nav-group{display:flex;flex-direction:column;gap:0}
 .realm-card{gap:10px}
-.nav-group:has(.sub-panel:not([hidden])) .realm-card{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.nav-group:has(.sub-panel:not([hidden])) .sub-nav{border-top-left-radius:0;border-top-right-radius:0;border-top:none}
+.nav-group:has(.sub-panel:not([hidden])) .realm-card{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent !important}
+.nav-group:has(.sub-panel:not([hidden])) .sub-nav{border:none;border-top-left-radius:0;border-top-right-radius:0;background:linear-gradient(180deg,rgba(10,28,27,.46),rgba(5,16,17,.62));box-shadow:none}
 .nav-main{display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-decoration:none;color:var(--text)}
 .exp-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:.72rem;letter-spacing:.04em;color:var(--gold-soft);background:rgba(231,201,138,.14);border:1px solid rgba(231,201,138,.4);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
 .exp-btn .exp-ic{transition:transform .2s;display:inline-block}
