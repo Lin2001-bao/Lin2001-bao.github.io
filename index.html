@@ -619,17 +619,24 @@ function toggleRealmSub(btn){
   function renderChips(){chips.innerHTML=CHIPS.map(function(c){return '<span class="ai-chip s-chip">'+esc(c)+"</span>";}).join("");}
   function ask(text){text=text.trim();if(!text)return;addMsg("user",esc(text));input.value="";var ty=document.createElement("div");ty.className="ai-msg bot";ty.innerHTML='<div class="ai-ava-sm">AI</div><div class="ai-bubble ai-typing">思考中…</div>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;setTimeout(function(){ty.remove();addMsg("bot",answer(text));},450);}
 
-  document.getElementById("aiToggle").addEventListener("click",function(){
+  function openPanel(){
     overlay.classList.add("open");
     if(!opened){opened=true;addMsg("bot","我是会玩修仙小助手，可以回答题库答案、奇遇触发、概率保底、灵泉与战力等问题。直接提问，或点下面的示例。");renderChips();}
-  });
-  document.getElementById("aiClose").addEventListener("click",function(){overlay.classList.remove("open");});
-  overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.classList.remove("open");});
+    try{history.replaceState(null,"","#ai");}catch(e){location.hash="ai";}
+  }
+  function closePanel(){
+    overlay.classList.remove("open");
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){history.hash="";}
+  }
+  document.getElementById("aiToggle").addEventListener("click",openPanel);
+  document.getElementById("aiClose").addEventListener("click",closePanel);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closePanel();});
   document.getElementById("aiSend").addEventListener("click",function(){ask(input.value);});
   input.addEventListener("keydown",function(e){if(e.key==="Enter")ask(input.value);});
   input.addEventListener("focus",function(){chips.classList.add("hide");});
   input.addEventListener("blur",function(){setTimeout(function(){chips.classList.remove("hide");},120);});
   chips.addEventListener("click",function(e){var c=e.target.closest(".ai-chip");if(c){e.preventDefault();input.blur();ask(c.textContent);}});
+  if(location.hash==="#ai"){openPanel();}
 })();
 </script>
 </div>
