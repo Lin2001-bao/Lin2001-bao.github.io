@@ -468,14 +468,13 @@ function renderDrop(){
     positionDrop(); drop.classList.add('show'); return;
   }
   drop.innerHTML = rows.slice(0,8).map(it=>{
-    const no = it.q.split('、')[0]+'、';
     const ansPairs = it.opts.filter(o=>o.correct).map(o=>{
       const bad = isBad(o.reward);
       const rw = o.reward ? '<i'+(bad?' class="bad"':'')+'>'+o.reward+'</i>' : '';
       return '<span class="ans-pair'+(bad?' bad':'')+'"><b>'+o.label+'</b>'+(rw?'<em class="sep"></em>':'')+rw+'</span>';
     }).join('') || '<span class="badge none">无奖励</span>';
     return '<div class="card" data-id="'+it.id+'">'
-      + '<div class="head"><div class="qtxt"><span class="no">'+no+'</span><span>'+hl(stripNo(it.q), kw)+'</span></div>'
+      + '<div class="head"><div class="qtxt"><span>'+hl(stripNo(it.q), kw)+'</span></div>'
       + '<div class="badges">'+ansPairs+'<span class="more">查看完整答案<svg viewBox="0 0 24 24" fill="none" stroke="#cfeee6" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></div></div>'
       + '<div class="body"><div class="opts">'+optsHtml(it, kw)+'</div></div></div>';
   }).join('');
