@@ -470,7 +470,7 @@ function applySearch(v){
   renderDrop();
 }
 let idleTimer=null;
-function resetIdle(){ clearTimeout(idleTimer); idleTimer=setTimeout(()=>input.blur(),2300); }
+function resetIdle(){ clearTimeout(idleTimer); idleTimer=setTimeout(()=>input.blur(),1500); }
 ['input','change','keyup','keydown','compositionend','search','paste','cut'].forEach(ev=>{
   input.addEventListener(ev, ()=>{ resetIdle(); applySearch(input.value); });
 });
