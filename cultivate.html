@@ -370,7 +370,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
       <div class="field">
         <label>修炼速度</label>
         <div class="inp-wrap">
-          <input id="speed" type="number" min="0" step="1" value="" inputmode="numeric" autocomplete="off">
+          <input id="speed" type="number" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
           <div class="ph"><span class="ph-txt">可手动输入，改加成后自动更新</span></div>
         </div>
       </div>
@@ -685,7 +685,7 @@ document.querySelectorAll(".inp-wrap").forEach(function(w){
 });
 $("go").addEventListener("click",calc);
 $("reset").addEventListener("click",function(){
-  state.level=1;state.phase=1;speedInput.value="";curInput.value="";
+  state.level=1;state.phase=1;speedInput.value="1";curInput.value="";
   document.querySelectorAll("#gongfa input").forEach(function(c){c.checked=false});
   document.querySelectorAll(".bonus-item input[type=range]").forEach(function(s){
     s.value=0;s.nextElementSibling.textContent="0 / "+s.dataset.max;
