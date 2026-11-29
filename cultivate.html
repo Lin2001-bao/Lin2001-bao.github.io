@@ -368,13 +368,13 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     <div class="split"></div>
     <div class="speed-sum">
       <div><h2 style="margin:0">当前修炼速度</h2></div>
-      <div class="v clickable" id="speedViewWrap" title="点一下修改速度"><span id="speedView">1</span> <small>/ 秒</small></div>
+      <div class="v clickable" id="speedViewWrap" title="点一下修改速度"><span id="speedView">0</span> <small>/ 秒</small></div>
     </div>
     <div class="row2" style="margin-top:6px">
       <div class="field">
         <label>修炼速度（/秒）</label>
         <div class="inp-wrap">
-          <input id="speed" type="number" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
+          <input id="speed" type="number" min="0" step="1" value="" inputmode="numeric" autocomplete="off">
           <div class="ph"><span class="ph-txt">输入速度</span></div>
         </div>
       </div>
@@ -472,7 +472,7 @@ var $=function(id){return document.getElementById(id)};
 var lvlNo=$("lvlNo"),lvlName=$("lvlName"),lvlNext=$("lvlNext"),lvlRange=$("lvlRange");
 var prevLvl=$("prevLvl"),nextLvl=$("nextLvl"),phaseTabs=$("phaseTabs"),phaseTarget=$("phaseTarget");
 var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView");
-var baseBase=1;
+var baseBase=0;
 
 function fmt(n){return Math.floor(n+1e-6).toLocaleString("en-US").replace(/,/g,",")}
 
@@ -643,7 +643,7 @@ phaseTabs.querySelectorAll("button").forEach(function(b){
 });
 speedInput.addEventListener("input",function(){
   var v=parseFloat(speedInput.value);
-  if(!isNaN(v)&&v>0){baseBase=v;}
+  baseBase=(!isNaN(v)&&v>0)?v:0;
   refreshBonus();
 });
 $("speedViewWrap").addEventListener("click",function(){speedInput.focus();speedInput.select();});
@@ -681,7 +681,7 @@ document.querySelectorAll(".inp-wrap").forEach(function(w){
 });
 $("go").addEventListener("click",calc);
 $("reset").addEventListener("click",function(){
-  state.level=1;state.phase=1;baseBase=1;speedInput.value="1";curInput.value="";
+  state.level=1;state.phase=1;baseBase=0;speedInput.value="";curInput.value="";
   phaseTabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.p==="1")});
   renderLevel();refreshBonus();
   speedInput.dispatchEvent(new Event("input"));curInput.dispatchEvent(new Event("input"));
