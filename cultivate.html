@@ -327,7 +327,9 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 .h-top b{font-family:"Noto Serif SC",serif;font-size:.94rem;color:#d9c9ff}
 .h-phase{font-size:.72rem;color:var(--jade-soft);background:rgba(95,214,176,.16);border:1px solid rgba(168,240,216,.3);border-radius:6px;padding:1px 8px}
 .h-top .h-sp{font-size:.78rem;color:var(--muted)}
-.h-sub{display:block;margin-top:3px;font-size:.76rem;color:var(--muted)}
+.h-node{display:block;margin-top:3px;font-size:.76rem;color:var(--muted)}
+.h-node+.h-node{margin-top:2px}
+.h-node b{color:var(--jade-soft);font-weight:500}
 .h-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .h-time{font-size:.72rem;color:var(--muted)}
 .h-del{background:none;border:1px solid rgba(255,150,150,.45);color:#ffb3b3;border-radius:10px;padding:5px 12px;font-size:.74rem;cursor:pointer;transition:.2s;white-space:nowrap}
@@ -429,6 +431,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     <div class="bonus-head hist-head">
       <div><h2 style="margin:0">历史计算记录</h2><p class="note" style="margin:4px 0 0" id="histCount">共 0 条</p></div>
       <div class="hist-actions">
+        <button id="histToggle" class="hist-btn">展开</button>
         <button id="histCopy" class="hist-btn copy">复制</button>
         <button id="histClear" class="hist-btn">清除</button>
       </div>
@@ -545,18 +548,26 @@ function calc(){
   fill("t2","need2","eta2","晋级",rem2,next?next.name:"");
 
   $("resultCard").style.display="block";
-  pushHistory(r.name,PHASE[p],v,rem2===null?0:rem2);
+  pushHistory({
+    name:r.name, phase:PHASE[p], speed:v,
+    rem1:rem1===null?null:rem1, label1:label1,
+    rem2:rem2===null?null:rem2, nextName:next?next.name:""
+  });
 }
 
 /* 历史记录 */
 var HKEY="cultivate-history";
 function loadHist(){try{return JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){return[]}}
 function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(0,20)))}catch(e){}}
-function pushHistory(name,phase,v,rem){
+function pushHistory(rec){
   var h=loadHist();
-  h.unshift({t:Date.now(),name:name,phase:phase,speed:v,rem:rem});
+  rec.t=Date.now();
+  h.unshift(rec);
   saveHist(h);renderHist();
 }
+function rem2Of(it){return it.rem2!==undefined?it.rem2:it.rem}
+function durOf(rem,speed){return (speed>0&&rem>0)?fmtDurFull(rem/speed):"—"}
+var histOpen=false;
 var weekOpen={};
 function sundayOf(ts){
   var d=new Date(ts);d.setHours(0,0,0,0);
@@ -575,15 +586,22 @@ function fmtDurFull(sec){
   if(s>0||p.length===0)p.push(s+"秒");
   return p.join("");
 }
-function itemDur(it){return (it.speed>0&&it.rem>0)?fmtDurFull(it.rem/it.speed):"—"}
+function nodeLine(label, rem, nextName, speed){
+  var head=label+(nextName?" "+nextName:"");
+  if(rem===null||rem===undefined) return head+"：已达最高境界";
+  return head+" 还需 <b>"+fmt(rem)+"</b> 修为 · "+durOf(rem,speed);
+}
 function renderItem(it){
   var d=new Date(it.t);function z(x){return(x<10?"0":"")+x}
   var ds=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+z(d.getDate());
   var ts=z(d.getHours())+":"+z(d.getMinutes());
+  var n1=it.rem1!==undefined?nodeLine(it.label1||"突破下一阶段",it.rem1,null,it.speed):"";
+  var n2=nodeLine("晋级",rem2Of(it),it.nextName,it.speed);
   return '<div class="hist-item">'
     +'<div class="h-item-main">'
     +'<div class="h-top"><b>'+it.name+'</b><span class="h-phase">'+it.phase+'</span><span class="h-sp">'+it.speed+'/秒</span></div>'
-    +'<span class="h-sub">→ 晋级需 '+itemDur(it)+'</span>'
+    +(n1?'<div class="h-node">'+n1+'</div>':'')
+    +'<div class="h-node">'+n2+'</div>'
     +'</div>'
     +'<div class="h-right"><span class="h-time">'+ds+' '+ts+'</span><button class="h-del" data-t="'+it.t+'">删除</button></div>'
     +'</div>';
@@ -592,22 +610,27 @@ function renderHist(){
   var h=loadHist();
   $("histCount").textContent="共 "+h.length+" 条";
   var box=$("histList");
-  if(!h.length){box.innerHTML='<div class="tip" style="opacity:.6">暂无计算记录</div>';return}
-  var groups={};
-  h.forEach(function(it){var k=sundayOf(it.t).getTime();(groups[k]=groups[k]||[]).push(it)});
-  var keys=Object.keys(groups).map(Number).sort(function(a,b){return b-a});
-  box.innerHTML=keys.map(function(key){
-    var items=groups[key].slice().sort(function(a,b){return b.t-a.t});
-    var sun=new Date(key),sat=new Date(key);sat.setDate(sat.getDate()+6);
-    var open=!(weekOpen[key]===false);
-    return '<div class="week" data-key="'+key+'">'
-      +'<div class="week-head" data-key="'+key+'">'
-      +'<div class="w-l"><span class="w-cal">📅</span><span>'+fmtMD(sun)+' ~ '+fmtMD(sat)+'</span></div>'
-      +'<div class="w-r"><span class="w-n">'+items.length+'条</span><span class="w-arrow">'+(open?"∨":"›")+'</span></div>'
-      +'</div>'
-      +'<div class="week-body" style="display:'+(open?"block":"none")+'">'+items.map(renderItem).join("")+'</div>'
-      +'</div>';
-  }).join("");
+  if(!h.length){
+    box.innerHTML='<div class="tip" style="opacity:.6">暂无计算记录</div>';
+  }else{
+    var groups={};
+    h.forEach(function(it){var k=sundayOf(it.t).getTime();(groups[k]=groups[k]||[]).push(it)});
+    var keys=Object.keys(groups).map(Number).sort(function(a,b){return b-a});
+    box.innerHTML=keys.map(function(key){
+      var items=groups[key].slice().sort(function(a,b){return b.t-a.t});
+      var sun=new Date(key),sat=new Date(key);sat.setDate(sat.getDate()+6);
+      var open=!(weekOpen[key]===false);
+      return '<div class="week" data-key="'+key+'">'
+        +'<div class="week-head" data-key="'+key+'">'
+        +'<div class="w-l"><span class="w-cal">📅</span><span>'+fmtMD(sun)+' ~ '+fmtMD(sat)+'</span></div>'
+        +'<div class="w-r"><span class="w-n">'+items.length+'条</span><span class="w-arrow">'+(open?"∨":"›")+'</span></div>'
+        +'</div>'
+        +'<div class="week-body" style="display:'+(open?"block":"none")+'">'+items.map(renderItem).join("")+'</div>'
+        +'</div>';
+    }).join("");
+  }
+  box.style.display=histOpen?"block":"none";
+  $("histToggle").textContent=histOpen?"收起":"展开";
 }
 
 /* 事件 */
@@ -681,13 +704,20 @@ $("histList").addEventListener("click",function(e){
     head.querySelector(".w-arrow").textContent=(!open)?"∨":"›";
   }
 });
+$("histToggle").addEventListener("click",function(){
+  histOpen=!histOpen;
+  $("histList").style.display=histOpen?"block":"none";
+  this.textContent=histOpen?"收起":"展开";
+});
 $("histClear").addEventListener("click",function(){saveHist([]);renderHist()});
 $("histCopy").addEventListener("click",function(){
   var h=loadHist();if(!h.length)return;
   var lines=h.map(function(it){
     var d=new Date(it.t);function z(x){return(x<10?"0":"")+x}
     var ds=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes());
-    return it.name+" "+it.phase+" "+it.speed+"/秒，晋级需 "+itemDur(it)+"，"+ds;
+    var r2=rem2Of(it);
+    var n2=(r2===null||r2===undefined)?"已达最高境界":"晋级还需 "+fmt(r2)+" 修为 · "+durOf(r2,it.speed);
+    return it.name+" "+it.phase+" "+it.speed+"/秒，"+n2+"，"+ds;
   });
   var text="历史计算记录\n"+lines.join("\n");
   var btn=$("histCopy"),old=btn.textContent;
