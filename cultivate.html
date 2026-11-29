@@ -295,25 +295,8 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 .speed-sum .sub{font-size:.76rem;color:var(--muted)}
 .speed-sum .v.clickable{cursor:pointer;transition:color .2s}
 .speed-sum .v.clickable:hover{color:#fff}
-/* 加成面板 */
+/* 标题行 */
 .bonus-head{display:flex;justify-content:space-between;align-items:center}
-.bonus-head .tot{font-family:"Noto Serif SC",serif;font-size:1.15rem;color:var(--gold-soft)}
-.bonus-item{padding:14px 0;border-top:1px dashed rgba(255,255,255,.14)}
-.bonus-item:first-of-type{border-top:0}
-.bonus-item .bi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.bonus-item .bi-top b{font-family:"Noto Serif SC",serif;font-size:.98rem;color:#fff}
-.bonus-item .bi-top .st{font-size:.74rem;color:var(--jade-soft)}
-.slider-row{display:flex;align-items:center;gap:10px;margin:8px 0}
-.slider-row .lab{flex:0 0 26px;font-size:.76rem;color:var(--muted)}
-.slider-row input[type=range]{flex:1;accent-color:var(--jade);height:4px}
-.slider-row .val{flex:0 0 56px;text-align:right;font-size:.8rem;color:rgba(240,253,249,.9)}
-.gongfa{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
-.gongfa label{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:rgba(95,214,176,.10);border:1px solid rgba(168,240,216,.35);cursor:pointer;transition:.2s}
-.gongfa label:has(input:checked){background:rgba(95,214,176,.22);border-color:rgba(168,240,216,.7)}
-.gongfa input{accent-color:var(--jade);width:18px;height:18px;flex:0 0 auto}
-.gongfa .gt{flex:1;display:flex;flex-direction:column;gap:3px}
-.gongfa .gt b{font-size:.88rem;color:#eafff8;font-weight:600}
-.gongfa .gt span{font-size:.74rem;color:var(--jade-soft)}
 /* 结果时间线 */
 .tl{display:flex;flex-direction:column;gap:16px;margin-top:14px}
 .tl .node{position:relative;padding-left:22px}
@@ -397,57 +380,6 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     </div>
   </div>
 
-  <!-- 修炼加成 -->
-  <div class="section glass">
-    <div class="bonus-head">
-      <div><h2 style="margin:0">修炼加成</h2><p class="note" style="margin:4px 0 0">可根据自己的加成调整</p></div>
-      <div style="text-align:right"><div class="tot" id="bonusTot">+0%</div><button id="bonusToggle" style="background:none;border:0;color:var(--jade-soft);cursor:pointer;font-size:.76rem">展开</button></div>
-    </div>
-    <div id="bonusBody" style="display:none">
-      <div class="bonus-item" data-key="yugu">
-        <div class="bi-top"><b>玉骨</b><span class="st">未启用</span></div>
-        <div class="slider-row"><span class="lab">阶</span><input type="range" min="0" max="5" step="1" value="0" data-max="5"><span class="val">0 / 5</span></div>
-        <div class="slider-row"><span class="lab">星</span><input type="range" min="0" max="25" step="1" value="0" data-max="25"><span class="val">0 / 25</span></div>
-      </div>
-      <div class="bonus-item" data-key="yinyang">
-        <div class="bi-top"><b>阴阳</b><span class="st">未启用</span></div>
-        <div class="slider-row"><span class="lab">阶</span><input type="range" min="0" max="5" step="1" value="0" data-max="5"><span class="val">0 / 5</span></div>
-        <div class="slider-row"><span class="lab">星</span><input type="range" min="0" max="25" step="1" value="0" data-max="25"><span class="val">0 / 25</span></div>
-      </div>
-      <div class="bonus-item" data-key="tianming">
-        <div class="bi-top"><b>天命</b><span class="st">未启用</span></div>
-        <div class="slider-row"><span class="lab">阶</span><input type="range" min="0" max="5" step="1" value="0" data-max="5"><span class="val">0 / 5</span></div>
-        <div class="slider-row"><span class="lab">星</span><input type="range" min="0" max="25" step="1" value="0" data-max="25"><span class="val">0 / 25</span></div>
-      </div>
-      <div class="bonus-item" data-key="jiuzhuan">
-        <div class="bi-top"><b>九转</b><span class="st">未启用</span></div>
-        <div class="slider-row"><span class="lab">阶</span><input type="range" min="0" max="5" step="1" value="0" data-max="5"><span class="val">0 / 5</span></div>
-        <div class="slider-row"><span class="lab">星</span><input type="range" min="0" max="25" step="1" value="0" data-max="25"><span class="val">0 / 25</span></div>
-      </div>
-      <div class="bonus-item" data-key="rel">
-        <div class="bi-top"><b>关系位</b><span class="st">未选择</span></div>
-        <div class="slider-row"><span class="lab">数量</span><input type="range" min="0" max="3" step="1" value="0" data-max="3"><span class="val">0 / 3</span></div>
-      </div>
-      <div class="bonus-item" data-key="pill">
-        <div class="bi-top"><b>聚灵丹</b><span class="st">未服用</span></div>
-        <div class="slider-row"><span class="lab">数量</span><input type="range" min="0" max="6" step="1" value="0" data-max="6"><span class="val">0 / 6</span></div>
-      </div>
-      <div class="bonus-item" data-key="war">
-        <div class="bi-top"><b>战意</b><span class="st">未选择</span></div>
-        <div class="slider-row"><span class="lab">加成</span><input type="range" min="0" max="4" step="1" value="0" data-max="4"><span class="val">0 / 4</span></div>
-      </div>
-      <div class="bonus-item">
-        <div class="bi-top"><b>功法</b><span class="st">未选择</span></div>
-        <div class="gongfa" id="gongfa">
-          <label><input type="checkbox" data-pct="5"><span class="gt"><b>4级功法</b><span>+5%</span></span></label>
-          <label><input type="checkbox" data-pct="5"><span class="gt"><b>5级功法</b><span>+5%</span></span></label>
-          <label><input type="checkbox" data-pct="15"><span class="gt"><b>11级功法一</b><span>+15%</span></span></label>
-          <label><input type="checkbox" data-pct="30"><span class="gt"><b>11级功法二</b><span>+30%</span></span></label>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div style="display:flex;gap:12px;margin:4px 0 12px">
     <button class="btn" id="reset" style="flex:1">恢复默认</button>
     <button class="btn" id="go" style="flex:2;background:linear-gradient(180deg,rgba(95,214,176,.34),rgba(95,214,176,.16));border-color:rgba(168,240,216,.7)">开始推演</button>
@@ -485,7 +417,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
   <div class="section glass">
     <h2>使用方法</h2>
     <p>选择当前境界与前 / 中 / 后期，填入修炼速度和已修为，点击「开始推演」，即可看到突破下一阶段、晋级下一境界分别还需多少修为、预计何时达成。</p>
-    <p class="note">玉骨按阶 ×1.00、星 ×0.10 计入数字加成；聚灵丹、关系位、战意与功法按百分比计入；阴阳 / 天命 / 九转规则待补充，暂只记录启用状态。结果仅供参考，请结合游戏实际机制使用。</p>
+    <p class="note">修炼速度按你填写的基础值计算，结果仅供参考，请结合游戏实际机制使用。</p>
   </div>
 
 <script>
@@ -515,7 +447,7 @@ var state={level:1,phase:1};
 var $=function(id){return document.getElementById(id)};
 var lvlNo=$("lvlNo"),lvlName=$("lvlName"),lvlNext=$("lvlNext"),lvlRange=$("lvlRange");
 var prevLvl=$("prevLvl"),nextLvl=$("nextLvl"),phaseTabs=$("phaseTabs"),phaseTarget=$("phaseTarget");
-var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView"),speedSub=$("speedSub"),bonusTot=$("bonusTot");
+var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView"),speedSub=$("speedSub");
 var baseBase=1;
 
 function fmt(n){return Math.floor(n+1e-6).toLocaleString("en-US").replace(/,/g,",")}
@@ -532,60 +464,14 @@ function renderLevel(){
   phaseTarget.textContent="阶段目标 "+fmt(r.th[state.phase])+" 修为";
 }
 
-function gongfaPct(){
-  var p=0;
-  document.querySelectorAll("#gongfa input:checked").forEach(function(c){p+=parseFloat(c.dataset.pct)||0});
-  return p;
-}
-var WAR_PCT=[0,3,5,7,15];
-function pillPct(n){return n<=0?0:20+(n-1)*4;}
-function relPct(n){return n*5;}
-function warPct(n){return WAR_PCT[n]||0;}
-function ranges(key){var it=document.querySelector('.bonus-item[data-key="'+key+'"]');return it?[...it.querySelectorAll('input[type=range]')]:[];}
-
-function calcBonus(){
-  var yg=ranges('yugu'),jie=yg[0]?+yg[0].value:0,star=yg[1]?+yg[1].value:0;
-  var D=Math.round((jie*1+star*0.1)*100)/100;
-  var pill=ranges('pill')[0]?+ranges('pill')[0].value:0;
-  var rel=ranges('rel')[0]?+ranges('rel')[0].value:0;
-  var war=ranges('war')[0]?+ranges('war')[0].value:0;
-  var P=gongfaPct()+pillPct(pill)+relPct(rel)+warPct(war);
-  return {D:D,P:P,pill:pill,rel:rel,war:war};
-}
 function refreshBonus(){
-  var b=calcBonus();
-  function setSt(key,txt){var it=document.querySelector('.bonus-item[data-key="'+key+'"]');var st=it&&it.querySelector('.bi-top .st');if(st)st.textContent=txt;}
-  setSt('yugu',b.D>0?"+"+b.D.toFixed(2)+" 修为":"未启用");
-  setSt('pill',b.pill>0?"+"+pillPct(b.pill)+"%":"未服用");
-  setSt('rel',b.rel>0?"+"+relPct(b.rel)+"%":"未选择");
-  setSt('war',b.war>0?"+"+warPct(b.war)+"%":"未选择");
-  var g=document.querySelector('#gongfa');var gitem=g?g.closest('.bonus-item'):null;
-  var gp=gongfaPct();
-  if(gitem){var gst=gitem.querySelector('.bi-top .st');if(gst)gst.textContent=gp>0?("+"+gp+"%"):"未选择";}
-  ['yinyang','tianming','jiuzhuan'].forEach(function(k){
-    var on=ranges(k).some(function(s){return +s.value>0;});
-    setSt(k,on?"已启用":"未启用");
-  });
-  bonusTot.textContent="+"+b.D.toFixed(2);
   var base=baseBase;
-  var final=Math.round((base+b.D+b.P/100)*100)/100;
-  speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
+  var final=Math.round(base*100)/100;
+  speedSub.textContent="基础 "+base;
   speedView.textContent=final;
   var rc=$("resultCard");
   if(rc && rc.style.display!=="none"){ $("resSpeed").textContent=final+" / 秒"; }
-  return b;
-}
-
-function bindSliders(){
-  document.querySelectorAll(".bonus-item").forEach(function(item){
-    item.querySelectorAll('input[type=range]').forEach(function(s){
-      s.addEventListener("input",function(){
-        var max=parseInt(s.dataset.max,10);
-        s.nextElementSibling.textContent=s.value+" / "+max;
-        refreshBonus();
-      });
-    });
-  });
+  return final;
 }
 
 function fmtDur(sec){
@@ -607,9 +493,8 @@ function fmtDate(ts){
 
 function calc(){
   var r=REALMS[state.level-1],p=state.phase;
-  var b=refreshBonus();
-  var base=baseBase;
-  var v=Math.round((base+b.D+b.P/100)*100)/100;
+  refreshBonus();
+  var v=Math.round(baseBase*100)/100;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
   var current=r.th[p]+x;
   var next=REALMS[state.level]||null;
@@ -673,7 +558,6 @@ phaseTabs.querySelectorAll("button").forEach(function(b){
     b.classList.add("on");state.phase=parseInt(b.dataset.p,10);renderLevel();
   });
 });
-document.querySelectorAll("#gongfa input").forEach(function(c){c.addEventListener("change",refreshBonus)});
 speedInput.addEventListener("input",function(){
   var v=parseFloat(speedInput.value);
   if(!isNaN(v)&&v>0){baseBase=v;}
@@ -715,10 +599,6 @@ document.querySelectorAll(".inp-wrap").forEach(function(w){
 $("go").addEventListener("click",calc);
 $("reset").addEventListener("click",function(){
   state.level=1;state.phase=1;baseBase=1;speedInput.value="1";curInput.value="";
-  document.querySelectorAll("#gongfa input").forEach(function(c){c.checked=false});
-  document.querySelectorAll(".bonus-item input[type=range]").forEach(function(s){
-    s.value=0;s.nextElementSibling.textContent="0 / "+s.dataset.max;
-  });
   phaseTabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.p==="1")});
   renderLevel();refreshBonus();
   speedInput.dispatchEvent(new Event("input"));curInput.dispatchEvent(new Event("input"));
@@ -728,14 +608,7 @@ $("histToggle").addEventListener("click",function(){
   histOpen=!histOpen;$("histList").style.display=histOpen?"":"none";this.textContent=histOpen?"收起":"展开";
 });
 $("histClear").addEventListener("click",function(){saveHist([]);renderHist()});
-var bonusOpen=false;
-$("bonusToggle").addEventListener("click",function(){
-  bonusOpen=!bonusOpen;
-  $("bonusBody").style.display=bonusOpen?"":"none";
-  this.textContent=bonusOpen?"收起":"展开";
-});
-
-bindSliders();renderLevel();refreshBonus();renderHist();
+renderLevel();refreshBonus();renderHist();
 </script>
 
   <footer>会玩修仙 · 修为推演<br>按境界阶段阈值与当前速度估算，结果仅供参考</footer>
