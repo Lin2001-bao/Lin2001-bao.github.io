@@ -308,11 +308,12 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 .slider-row input[type=range]{flex:1;accent-color:var(--jade);height:4px}
 .slider-row .val{flex:0 0 56px;text-align:right;font-size:.8rem;color:rgba(240,253,249,.9)}
 .gongfa{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
-.gongfa label{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);cursor:pointer}
-.gongfa input{accent-color:var(--jade);width:18px;height:18px}
-.gongfa .gt{flex:1}
-.gongfa .gt b{display:block;font-size:.86rem;color:#fff}
-.gongfa .gt span{font-size:.72rem;color:var(--jade-soft)}
+.gongfa label{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:rgba(95,214,176,.10);border:1px solid rgba(168,240,216,.35);cursor:pointer;transition:.2s}
+.gongfa label:has(input:checked){background:rgba(95,214,176,.22);border-color:rgba(168,240,216,.7)}
+.gongfa input{accent-color:var(--jade);width:18px;height:18px;flex:0 0 auto}
+.gongfa .gt{flex:1;display:flex;flex-direction:column;gap:3px}
+.gongfa .gt b{font-size:.88rem;color:#eafff8;font-weight:600}
+.gongfa .gt span{font-size:.74rem;color:var(--jade-soft)}
 /* 结果时间线 */
 .tl{display:flex;flex-direction:column;gap:16px;margin-top:14px}
 .tl .node{position:relative;padding-left:22px}
@@ -560,8 +561,8 @@ function refreshBonus(){
   setSt('rel',b.rel>0?"+"+relPct(b.rel)+"%":"未选择");
   setSt('war',b.war>0?"+"+warPct(b.war)+"%":"未选择");
   var g=document.querySelector('#gongfa');var gitem=g?g.closest('.bonus-item'):null;
-  var gc=document.querySelectorAll('#gongfa input:checked').length;
-  if(gitem){var gst=gitem.querySelector('.bi-top .st');if(gst)gst.textContent=gc>0?("已选 "+gc):"未选择";}
+  var gp=gongfaPct();
+  if(gitem){var gst=gitem.querySelector('.bi-top .st');if(gst)gst.textContent=gp>0?("+"+gp+"%"):"未选择";}
   ['yinyang','tianming','jiuzhuan'].forEach(function(k){
     var on=ranges(k).some(function(s){return +s.value>0;});
     setSt(k,on?"已启用":"未启用");
@@ -572,6 +573,8 @@ function refreshBonus(){
   speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
   speedView.textContent=final;
   if(!writing){writing=true;speedInput.value=final;writing=false;}
+  var rc=$("resultCard");
+  if(rc && rc.style.display!=="none"){ $("resSpeed").textContent=final+" / 秒"; }
   return b;
 }
 
