@@ -567,7 +567,7 @@ function refreshBonus(){
   });
   bonusTot.textContent="+"+b.D.toFixed(2);
   var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
-  var final=Math.round((base+b.D)*(1+b.P/100)*100)/100;
+  var final=Math.round((base+b.D+b.P/100)*100)/100;
   speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
   speedView.textContent=final;
   return b;
@@ -606,7 +606,7 @@ function calc(){
   var r=REALMS[state.level-1],p=state.phase;
   var b=refreshBonus();
   var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
-  var v=Math.round((base+b.D)*(1+b.P/100)*100)/100;
+  var v=Math.round((base+b.D+b.P/100)*100)/100;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
   var current=r.th[p]+x;
   var next=REALMS[state.level]||null;
