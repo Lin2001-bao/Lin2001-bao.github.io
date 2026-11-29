@@ -611,12 +611,13 @@ function toggleRealmSub(btn){
   function openPanel(){
     overlay.classList.add("open");
     if(!opened){opened=true;addMsg("bot","我是会玩修仙小助手，可以回答题库答案、奇遇触发、概率保底、灵泉与战力等问题。直接提问，或点下面的示例。");renderChips();}
-    try{history.replaceState(null,"","#ai");}catch(e){location.hash="ai";}
+    if(location.hash!=="#ai"){try{history.pushState({aiPanel:true},"","#ai");}catch(e){location.hash="ai";}}
   }
   function closePanel(){
-    overlay.classList.remove("open");
-    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){history.hash="";}
+    if(history.state&&history.state.aiPanel){try{history.back();}catch(e){overlay.classList.remove("open");}}
+    else{overlay.classList.remove("open");try{history.replaceState(null,"",location.pathname+location.search);}catch(e){history.hash="";}}
   }
+  window.addEventListener("popstate",function(){overlay.classList.remove("open");});
   document.getElementById("aiToggle").addEventListener("click",openPanel);
   document.getElementById("aiClose").addEventListener("click",closePanel);
   overlay.addEventListener("click",function(e){if(e.target===overlay)closePanel();});
