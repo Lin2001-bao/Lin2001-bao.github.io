@@ -485,7 +485,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
   <div class="section glass">
     <h2>使用方法</h2>
     <p>选择当前境界与前 / 中 / 后期，填入修炼速度和已修为，点击「开始推演」，即可看到突破下一阶段、晋级下一境界分别还需多少修为、预计何时达成。</p>
-    <p class="note">功法百分比已计入速度；玉骨 / 阴阳 / 天命 / 九转 / 关系位 / 聚灵丹 / 战意的逐项加成数值以游戏内为准，暂未自动换算，修炼速度可手动填写。结果仅供参考，请结合游戏实际机制使用。</p>
+    <p class="note">玉骨按阶 ×1.00、星 ×0.02 计入数字加成；聚灵丹、关系位、战意与功法按百分比计入；阴阳 / 天命 / 九转规则待补充，暂只记录启用状态。结果仅供参考，请结合游戏实际机制使用。</p>
   </div>
 
 <script>
@@ -536,15 +536,41 @@ function gongfaPct(){
   document.querySelectorAll("#gongfa input:checked").forEach(function(c){p+=parseFloat(c.dataset.pct)||0});
   return p;
 }
+var WAR_PCT=[0,3,5,7,15];
+function pillPct(n){return n<=0?0:20+(n-1)*4;}
+function relPct(n){return n*5;}
+function warPct(n){return WAR_PCT[n]||0;}
+function ranges(key){var it=document.querySelector('.bonus-item[data-key="'+key+'"]');return it?[...it.querySelectorAll('input[type=range]')]:[];}
 
-function derivedSpeed(){return 1*(1+gongfaPct()/100)}
+function calcBonus(){
+  var yg=ranges('yugu'),jie=yg[0]?+yg[0].value:0,star=yg[1]?+yg[1].value:0;
+  var D=Math.round((jie*1+star*0.02)*100)/100;
+  var pill=ranges('pill')[0]?+ranges('pill')[0].value:0;
+  var rel=ranges('rel')[0]?+ranges('rel')[0].value:0;
+  var war=ranges('war')[0]?+ranges('war')[0].value:0;
+  var P=gongfaPct()+pillPct(pill)+relPct(rel)+warPct(war);
+  return {D:D,P:P,pill:pill,rel:rel,war:war};
+}
 function refreshBonus(){
-  var p=gongfaPct();
-  bonusTot.textContent="+"+p+"%";
-  speedSub.textContent="基础 1 + 加成 "+p+"%";
-  var box=speedInput.value.trim();
-  speedView.textContent=box!==""?box:1;
-  return p;
+  var b=calcBonus();
+  function setSt(key,txt){var it=document.querySelector('.bonus-item[data-key="'+key+'"]');var st=it&&it.querySelector('.bi-top .st');if(st)st.textContent=txt;}
+  setSt('yugu',b.D>0?"+"+b.D.toFixed(2)+" 修为":"未启用");
+  setSt('pill',b.pill>0?"+"+pillPct(b.pill)+"%":"未服用");
+  setSt('rel',b.rel>0?"+"+relPct(b.rel)+"%":"未选择");
+  setSt('war',b.war>0?"+"+warPct(b.war)+"%":"未选择");
+  var g=document.querySelector('#gongfa');var gitem=g?g.closest('.bonus-item'):null;
+  var gc=document.querySelectorAll('#gongfa input:checked').length;
+  if(gitem){var gst=gitem.querySelector('.bi-top .st');if(gst)gst.textContent=gc>0?("已选 "+gc):"未选择";}
+  ['yinyang','tianming','jiuzhuan'].forEach(function(k){
+    var on=ranges(k).some(function(s){return +s.value>0;});
+    setSt(k,on?"已启用":"未启用");
+  });
+  bonusTot.textContent="+"+b.D.toFixed(2);
+  var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
+  var final=Math.round((base+b.D)*(1+b.P/100)*100)/100;
+  speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
+  speedView.textContent=final;
+  return b;
 }
 
 function bindSliders(){
@@ -553,13 +579,7 @@ function bindSliders(){
       s.addEventListener("input",function(){
         var max=parseInt(s.dataset.max,10);
         s.nextElementSibling.textContent=s.value+" / "+max;
-        var active=parseInt(s.value,10)>0;
-        var st=item.querySelector(".bi-top .st");
-        if(st){
-          var base=item.dataset.key;
-          var map={yugu:"未启用",yinyang:"未启用",tianming:"未启用",jiuzhuan:"未启用",rel:"未选择",pill:"未服用",war:"未选择"};
-          st.textContent=active?(base?map[base].replace(/未.*/,"已"):"已选择"):(map[base]||"未选择");
-        }
+        refreshBonus();
       });
     });
   });
@@ -584,8 +604,9 @@ function fmtDate(ts){
 
 function calc(){
   var r=REALMS[state.level-1],p=state.phase;
-  var box=parseFloat(speedInput.value);
-  var v=(isNaN(box)||box<=0)?1:box;
+  var b=refreshBonus();
+  var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
+  var v=Math.round((base+b.D)*(1+b.P/100)*100)/100;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
   var current=r.th[p]+x;
   var next=REALMS[state.level]||null;
