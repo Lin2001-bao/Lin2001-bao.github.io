@@ -788,15 +788,16 @@ $("histCopy").addEventListener("click",function(){
 /* 指引弹窗 */
 var helpMask=$("helpMask");
 var helpTrack=$("helpTrack"),helpPrev=$("helpPrev"),helpNext=$("helpNext"),helpDots=$("helpDots");
-var helpIdx=0,helpSlides=helpTrack.children.length,helpTimer=null;
+var helpIdx=0,helpSlides=helpTrack.children.length,helpTimer=null,helpManual=false;
 function helpAuto(){
   clearTimeout(helpTimer);
-  helpTimer=setTimeout(function(){helpGo(helpIdx+1>=helpSlides?0:helpIdx+1)},7000);
+  if(helpManual)return;
+  helpTimer=setTimeout(function(){helpGo(helpIdx+1>=helpSlides?0:helpIdx+1)},3000);
 }
 function helpGo(i){
   helpIdx=Math.max(0,Math.min(helpSlides-1,i));
   helpTrack.scrollTo({left:helpTrack.children[helpIdx].offsetLeft,behavior:"smooth"});
-  helpAuto();
+  if(!helpManual)helpAuto();
 }
 function helpSync(){
   var w=helpTrack.clientWidth;
@@ -806,15 +807,16 @@ function helpSync(){
   helpPrev.disabled=helpIdx===0;
   helpNext.disabled=helpIdx===helpSlides-1;
 }
-$("helpBtn").addEventListener("click",function(){helpMask.classList.add("open");helpTrack.scrollLeft=0;helpSync();helpAuto()});
+function helpStopAuto(){helpManual=true;clearTimeout(helpTimer);helpTimer=null}
+$("helpBtn").addEventListener("click",function(){helpMask.classList.add("open");helpManual=false;helpTrack.scrollLeft=0;helpSync();helpAuto()});
 function closeHelp(){clearTimeout(helpTimer);helpTimer=null;helpMask.classList.remove("open")}
 $("helpClose").addEventListener("click",closeHelp);
 $("helpOk").addEventListener("click",closeHelp);
 helpMask.addEventListener("click",function(e){if(e.target===helpMask)closeHelp()});
-helpPrev.addEventListener("click",function(){helpGo(helpIdx-1)});
-helpNext.addEventListener("click",function(){helpGo(helpIdx+1)});
+helpPrev.addEventListener("click",function(){helpStopAuto();helpGo(helpIdx-1)});
+helpNext.addEventListener("click",function(){helpStopAuto();helpGo(helpIdx+1)});
 helpTrack.addEventListener("scroll",function(){clearTimeout(helpTrack._t);helpTrack._t=setTimeout(helpSync,80)});
-["touchend","pointerup","click"].forEach(function(ev){helpTrack.addEventListener(ev,helpAuto)});
+["touchend","pointerup","click"].forEach(function(ev){helpTrack.addEventListener(ev,helpStopAuto)});
 
 renderLevel();refreshBonus();renderHist();
 </script>
