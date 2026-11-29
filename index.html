@@ -19,9 +19,9 @@ body{
   background:#050f10;
   -webkit-font-smoothing:antialiased;
 }
-.bg{position:fixed;inset:0;z-index:-2;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDvsbU8zoovbT0xJpyAcTUeJnnb");background-size:cover;background-position:center top;background-repeat:no-repeat;}
+.bg{position:fixed;top:0;left:0;width:100%;height:var(--bg-h,100vh);z-index:-2;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDvsbU8zoovbT0xJpyAcTUeJnnb");background-size:cover;background-position:center top;background-repeat:no-repeat;}
 body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
+  content:"";position:fixed;top:0;left:0;width:100%;height:var(--bg-h,100vh);z-index:-1;
   background:linear-gradient(180deg,rgba(3,10,12,.34) 0%,rgba(4,14,15,.46) 45%,rgba(2,8,9,.66) 100%);
 }
 body::after{
@@ -627,6 +627,18 @@ function toggleRealmSub(btn){
   input.addEventListener("blur",function(){setTimeout(function(){chips.classList.remove("hide");},120);});
   chips.addEventListener("click",function(e){var c=e.target.closest(".ai-chip");if(c){e.preventDefault();input.blur();ask(c.textContent);}});
   if(location.hash==="#ai"){openPanel();}
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function lockBg(){
+    var h=Math.max(window.innerHeight||0, document.documentElement.scrollHeight||0);
+    if(h>0) root.style.setProperty('--bg-h', h+'px');
+  }
+  lockBg();
+  window.addEventListener('load', lockBg);
+  window.addEventListener('orientationchange', function(){ setTimeout(lockBg, 300); });
 })();
 </script>
 </div>
