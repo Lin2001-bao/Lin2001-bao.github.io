@@ -326,6 +326,8 @@ tbody tr:hover{background:rgba(95,214,176,.09)}
 .ai-chip{font-size:.72rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(168,240,216,.28);color:#d8fff1;cursor:pointer;transition:.2s}
 .ai-chip:hover{border-color:rgba(231,201,138,.55);background:rgba(231,201,138,.12);color:#f7ecd2}
 .ai-chip:active{background:rgba(95,214,176,.2)}
+.ai-msg.bot .ai-bubble .ai-chip{background:rgba(11,42,34,.08);border-color:rgba(10,58,46,.25);color:#0a2a22}
+.ai-msg.bot .ai-bubble .ai-chip.ok{background:rgba(231,201,138,.24);border-color:rgba(180,140,60,.55);color:#2a1f08;font-weight:600}
 .ai-chips{display:flex;gap:9px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
 .ai-chips::-webkit-scrollbar{display:none}
 .ai-chips.hide{display:none}
@@ -597,7 +599,7 @@ function toggleRealmSub(btn){
       var hits=DATA.filter(function(it){return it.q.toLowerCase().indexOf(kw)>=0||it.opts.some(function(o){return o.text.toLowerCase().indexOf(kw)>=0;});});
       if(hits.length){
         var it=hits[0];
-        var opts=it.opts.map(function(o){var rw=o.reward?(" · "+esc(o.reward)):"";return '<div class="ai-chip">'+esc(o.label)+" "+esc(o.text)+rw+(o.correct?" ✓":"")+"</div>";}).join("");
+        var opts=it.opts.map(function(o){var rw=o.reward?(" · "+esc(o.reward)):"";return '<div class="ai-chip'+(o.correct?" ok":"")+'">'+esc(o.label)+" "+esc(o.text)+rw+(o.correct?" ✓":"")+"</div>";}).join("");
         return "<b>"+esc(it.q.replace(/^\d+、/,""))+"</b><br><span style='opacity:.75'>正确选项与奖励：</span><div class='row'>"+opts+"</div>";
       }
     }
