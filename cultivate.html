@@ -292,7 +292,6 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 .speed-sum{display:flex;justify-content:space-between;align-items:baseline}
 .speed-sum .v{font-family:"Noto Serif SC",serif;font-size:1.7rem;color:var(--jade-soft);text-shadow:0 0 18px rgba(95,214,176,.5)}
 .speed-sum .v small{font-size:.85rem;color:var(--muted);font-family:"Noto Sans SC",sans-serif}
-.speed-sum .sub{font-size:.76rem;color:var(--muted)}
 .speed-sum .v.clickable{cursor:pointer;transition:color .2s}
 .speed-sum .v.clickable:hover{color:#fff}
 /* 标题行 */
@@ -305,7 +304,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 .tl .node .t{font-size:.8rem;color:var(--muted)}
 .tl .node .need{font-family:"Noto Serif SC",serif;font-size:1.25rem;color:#fff;margin:2px 0}
 .tl .node .eta{font-size:.76rem;color:rgba(232,250,244,.8)}
-/* 历史计算记录 */
+/* 历史记录 */
 .hist-head{align-items:center}
 .hist-actions{display:flex;gap:10px;justify-content:flex-end}
 .hist-btn{background:none;border:1px solid rgba(168,240,216,.4);color:var(--jade-soft);cursor:pointer;font-size:.76rem;padding:6px 14px;border-radius:999px;transition:.2s}
@@ -368,15 +367,15 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     </div>
     <div class="split"></div>
     <div class="speed-sum">
-      <div><h2 style="margin:0 0 4px">当前修炼速度</h2><div class="sub" id="speedSub">基础 1 + 加成 0</div></div>
+      <div><h2 style="margin:0">当前修炼速度</h2></div>
       <div class="v clickable" id="speedViewWrap" title="点一下修改速度"><span id="speedView">1</span> <small>/ 秒</small></div>
     </div>
-    <div class="row2" style="margin-top:14px">
+    <div class="row2" style="margin-top:6px">
       <div class="field">
         <label>修炼速度</label>
         <div class="inp-wrap">
           <input id="speed" type="number" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
-          <div class="ph"><span class="ph-txt">当前速度，可改基础</span></div>
+          <div class="ph"><span class="ph-txt">手动填写</span></div>
         </div>
       </div>
       <div class="field">
@@ -426,10 +425,10 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     </div>
   </div>
 
-  <!-- 历史计算记录 -->
+  <!-- 历史记录 -->
   <div class="section glass">
     <div class="bonus-head hist-head">
-      <div><h2 style="margin:0">历史计算记录</h2><p class="note" style="margin:4px 0 0" id="histCount">共 0 条</p></div>
+      <div><h2 style="margin:0">历史记录</h2><p class="note" style="margin:4px 0 0" id="histCount">共 0 条</p></div>
       <div class="hist-actions">
         <button id="histToggle" class="hist-btn">展开</button>
         <button id="histCopy" class="hist-btn copy">复制</button>
@@ -472,7 +471,7 @@ var state={level:1,phase:1};
 var $=function(id){return document.getElementById(id)};
 var lvlNo=$("lvlNo"),lvlName=$("lvlName"),lvlNext=$("lvlNext"),lvlRange=$("lvlRange");
 var prevLvl=$("prevLvl"),nextLvl=$("nextLvl"),phaseTabs=$("phaseTabs"),phaseTarget=$("phaseTarget");
-var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView"),speedSub=$("speedSub");
+var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView");
 var baseBase=1;
 
 function fmt(n){return Math.floor(n+1e-6).toLocaleString("en-US").replace(/,/g,",")}
@@ -492,7 +491,6 @@ function renderLevel(){
 function refreshBonus(){
   var base=baseBase;
   var final=Math.round(base*100)/100;
-  speedSub.textContent="基础 "+base;
   speedView.textContent=final;
   var rc=$("resultCard");
   if(rc && rc.style.display!=="none"){ $("resSpeed").textContent=final+" / 秒"; }
@@ -719,7 +717,7 @@ $("histCopy").addEventListener("click",function(){
     var n2=(r2===null||r2===undefined)?"已达最高境界":"晋级还需 "+fmt(r2)+" 修为 · "+durOf(r2,it.speed);
     return it.name+" "+it.phase+" "+it.speed+"/秒，"+n2+"，"+ds;
   });
-  var text="历史计算记录\n"+lines.join("\n");
+  var text="历史记录\n"+lines.join("\n");
   var btn=$("histCopy"),old=btn.textContent;
   function done(){btn.textContent="已复制";setTimeout(function(){btn.textContent=old},1200)}
   function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
