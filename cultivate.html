@@ -372,7 +372,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
         <label>修炼速度</label>
         <div class="inp-wrap">
           <input id="speed" type="number" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
-          <div class="ph"><span class="ph-txt">手动输入，默认 1</span></div>
+          <div class="ph"><span class="ph-txt">当前速度，可改基础</span></div>
         </div>
       </div>
       <div class="field">
@@ -516,6 +516,7 @@ var $=function(id){return document.getElementById(id)};
 var lvlNo=$("lvlNo"),lvlName=$("lvlName"),lvlNext=$("lvlNext"),lvlRange=$("lvlRange");
 var prevLvl=$("prevLvl"),nextLvl=$("nextLvl"),phaseTabs=$("phaseTabs"),phaseTarget=$("phaseTarget");
 var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView"),speedSub=$("speedSub"),bonusTot=$("bonusTot");
+var baseBase=1, writing=false;
 
 function fmt(n){return Math.floor(n+1e-6).toLocaleString("en-US").replace(/,/g,",")}
 
@@ -566,10 +567,11 @@ function refreshBonus(){
     setSt(k,on?"已启用":"未启用");
   });
   bonusTot.textContent="+"+b.D.toFixed(2);
-  var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
+  var base=baseBase;
   var final=Math.round((base+b.D+b.P/100)*100)/100;
   speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
   speedView.textContent=final;
+  if(!writing){writing=true;speedInput.value=final;writing=false;}
   return b;
 }
 
@@ -605,7 +607,7 @@ function fmtDate(ts){
 function calc(){
   var r=REALMS[state.level-1],p=state.phase;
   var b=refreshBonus();
-  var base=parseFloat(speedInput.value);base=(isNaN(base)||base<=0)?1:base;
+  var base=baseBase;
   var v=Math.round((base+b.D+b.P/100)*100)/100;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
   var current=r.th[p]+x;
@@ -671,7 +673,12 @@ phaseTabs.querySelectorAll("button").forEach(function(b){
   });
 });
 document.querySelectorAll("#gongfa input").forEach(function(c){c.addEventListener("change",refreshBonus)});
-speedInput.addEventListener("input",refreshBonus);
+speedInput.addEventListener("input",function(){
+  if(writing) return;
+  var v=parseFloat(speedInput.value);
+  if(!isNaN(v)&&v>0){baseBase=v;}
+  refreshBonus();
+});
 $("speedViewWrap").addEventListener("click",function(){speedInput.focus();speedInput.select();});
 [speedInput,curInput].forEach(function(el){
   el.addEventListener("input",function(){el.scrollTo({left:el.scrollWidth,behavior:"smooth"});});
@@ -707,7 +714,7 @@ document.querySelectorAll(".inp-wrap").forEach(function(w){
 });
 $("go").addEventListener("click",calc);
 $("reset").addEventListener("click",function(){
-  state.level=1;state.phase=1;speedInput.value="1";curInput.value="";
+  state.level=1;state.phase=1;baseBase=1;speedInput.value="1";curInput.value="";
   document.querySelectorAll("#gongfa input").forEach(function(c){c.checked=false});
   document.querySelectorAll(".bonus-item input[type=range]").forEach(function(s){
     s.value=0;s.nextElementSibling.textContent="0 / "+s.dataset.max;
