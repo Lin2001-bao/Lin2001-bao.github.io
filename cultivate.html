@@ -485,7 +485,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
   <div class="section glass">
     <h2>使用方法</h2>
     <p>选择当前境界与前 / 中 / 后期，填入修炼速度和已修为，点击「开始推演」，即可看到突破下一阶段、晋级下一境界分别还需多少修为、预计何时达成。</p>
-    <p class="note">玉骨按阶 ×1.00、星 ×0.02 计入数字加成；聚灵丹、关系位、战意与功法按百分比计入；阴阳 / 天命 / 九转规则待补充，暂只记录启用状态。结果仅供参考，请结合游戏实际机制使用。</p>
+    <p class="note">玉骨按阶 ×1.00、星 ×1.00 计入数字加成；聚灵丹、关系位、战意与功法按百分比计入；阴阳 / 天命 / 九转规则待补充，暂只记录启用状态。结果仅供参考，请结合游戏实际机制使用。</p>
   </div>
 
 <script>
@@ -544,7 +544,7 @@ function ranges(key){var it=document.querySelector('.bonus-item[data-key="'+key+
 
 function calcBonus(){
   var yg=ranges('yugu'),jie=yg[0]?+yg[0].value:0,star=yg[1]?+yg[1].value:0;
-  var D=Math.round((jie*1+star*0.02)*100)/100;
+  var D=Math.round((jie*1+star*1)*100)/100;
   var pill=ranges('pill')[0]?+ranges('pill')[0].value:0;
   var rel=ranges('rel')[0]?+ranges('rel')[0].value:0;
   var war=ranges('war')[0]?+ranges('war')[0].value:0;
