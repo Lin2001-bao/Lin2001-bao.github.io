@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>后台数据 · 修仙客访录</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --jade:#5fd6b0; --jade-soft:#a8f0d8; --gold:#e7c98a; --gold-soft:#f3e0b6;
+  --text:#f4fbf8; --muted:rgba(226,247,240,.72);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--text);line-height:1.7;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:#050f10;
+  background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDvsbU8zoovbT0xJpyAcTUeJnnb");
+  background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,12,.4) 0%,rgba(4,14,15,.55) 45%,rgba(2,8,9,.72) 100%);}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px;position:relative;z-index:1}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-family:"Noto Serif SC",serif;font-size:1.5rem;margin:0;letter-spacing:.04em}
+.head .sub{color:var(--muted);font-size:.82rem}
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+  border:1px solid rgba(255,255,255,.26);border-radius:20px;
+  box-shadow:0 12px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.34);
+}
+.gate{max-width:380px;margin:12vh auto 0;padding:28px 24px;text-align:center}
+.gate h2{font-family:"Noto Serif SC",serif;margin:0 0 6px;font-size:1.2rem}
+.gate p{color:var(--muted);font-size:.82rem;margin:0 0 18px}
+.gate input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(168,240,216,.4);background:rgba(255,255,255,.08);color:var(--text);font-size:.95em;outline:none}
+.gate button{margin-top:14px;width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,var(--jade),#3fb98f);color:#04140f;font-weight:600;font-size:.95em}
+.gate .err{color:#ffb3b3;font-size:.8rem;margin-top:10px;min-height:1.2em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.card{padding:16px 14px;text-align:center}
+.card .num{font-family:"Noto Serif SC",serif;font-size:1.7rem;font-weight:700;color:var(--jade-soft)}
+.card .lbl{color:var(--muted);font-size:.78rem;margin-top:2px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.toolbar select,.toolbar input{padding:9px 13px;border-radius:10px;border:1px solid rgba(168,240,216,.35);background:rgba(255,255,255,.08);color:var(--text);font-size:.85em;outline:none}
+.toolbar input{flex:1;min-width:120px}
+.toolbar button{padding:9px 13px;border-radius:10px;border:1px solid rgba(168,240,216,.35);background:rgba(255,255,255,.08);color:var(--text);font-size:.85em;cursor:pointer}
+.toolbar button.primary{background:linear-gradient(135deg,var(--gold),#d8b46a);color:#1a1204;font-weight:600;border-color:transparent}
+.toolbar button.danger{color:#ffb3b3}
+.spacer{flex:1}
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:660px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
+th{color:var(--gold-soft);font-weight:600;white-space:nowrap}
+td .ev{display:inline-block;padding:2px 9px;border-radius:8px;font-size:.74rem;background:rgba(95,214,176,.18);border:1px solid rgba(168,240,216,.4)}
+td .ct{color:rgba(240,253,249,.92);word-break:break-all}
+td .meta{color:var(--muted);font-size:.74rem}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.note{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(231,201,138,.1);border:1px solid rgba(231,201,138,.35);color:var(--muted);font-size:.78rem;line-height:1.7}
+.note b{color:var(--gold-soft)}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="gate glass" id="gate">
+    <h2>后台值守</h2>
+    <p>此处为站点数据后台，请输入访问口令</p>
+    <input type="password" id="pwd" placeholder="访问口令" autocomplete="off">
+    <button id="enterBtn">进入</button>
+    <div class="err" id="gateErr"></div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="head">
+      <h1>修仙客访录 · 数据后台</h1>
+      <span class="sub">本地体验版 · 数据仅存本机浏览器</span>
+    </div>
+
+    <div class="cards">
+      <div class="card glass"><div class="num" id="stPv">-</div><div class="lbl">浏览量 PV</div></div>
+      <div class="card glass"><div class="num" id="stUv">-</div><div class="lbl">独立访客 UV</div></div>
+      <div class="card glass"><div class="num" id="stToday">-</div><div class="lbl">今日记录</div></div>
+      <div class="card glass"><div class="num" id="stAll">-</div><div class="lbl">记录总数</div></div>
+    </div>
+
+    <div class="toolbar">
+      <select id="evFilter">
+        <option value="">全部事件</option>
+        <option value="page_view">浏览</option>
+        <option value="search">搜索</option>
+        <option value="chat_send">聊天发送</option>
+        <option value="copy_id">复制ID</option>
+        <option value="copy_text">复制文本</option>
+        <option value="nav_click">导航点击</option>
+        <option value="tool_click">功能点击</option>
+      </select>
+      <input id="kw" type="text" placeholder="搜索内容 / 页面 / 访客…">
+      <span class="spacer"></span>
+      <button id="refreshBtn">刷新</button>
+      <button id="exportBtn" class="primary">导出 CSV</button>
+      <button id="clearBtn" class="danger">清空记录</button>
+    </div>
+
+    <div class="tbl-wrap glass">
+      <table>
+        <thead>
+          <tr><th>时间</th><th>访客</th><th>页面</th><th>事件</th><th>内容 / 明细</th><th>设备 / 环境</th><th>来源</th></tr>
+        </thead>
+        <tbody id="tblBody"><tr><td colspan="7" class="empty">暂无数据</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>说明：</b>这是本地体验版，所有记录只保存在当前浏览器的 localStorage 里，换设备、清缓存或换浏览器后都会丢失，也看不到其他访客的数据；后续接后端后即可汇总所有人的记录。本页口令为 <code>linxiuxian</code>，正式使用前请修改。
+    </div>
+  </div>
+</div>
+
+<script>
+var LOG_KEY = "qiyu_track_logs";
+var ADMIN_PWD = "linxiuxian";
+var SESSION_KEY = "qiyu_admin_auth";
+
+var EV_NAME = {
+  page_view:"浏览", search:"搜索", chat_send:"聊天", copy_id:"复制ID",
+  copy_text:"复制文本", nav_click:"导航", tool_click:"功能"
+};
+
+function fmtTime(d){
+  var p=n=>(n<10?"0"+n:n);
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function shortUid(u){ return u ? u.slice(-6) : "-"; }
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function getLogs(){
+  try{ return JSON.parse(localStorage.getItem(LOG_KEY)||"[]"); }
+  catch(e){ return []; }
+}
+function saveLogs(arr){
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(-500))); }catch(e){}
+}
+
+/* ---------- 门禁 ---------- */
+function tryEnter(){
+  var v = document.getElementById("pwd").value.trim();
+  if(v === ADMIN_PWD){
+    try{ sessionStorage.setItem(SESSION_KEY,"1"); }catch(e){}
+    showPanel();
+  }else{
+    document.getElementById("gateErr").textContent = "口令不正确";
+  }
+}
+document.getElementById("enterBtn").addEventListener("click", tryEnter);
+document.getElementById("pwd").addEventListener("keydown", e=>{ if(e.key==="Enter") tryEnter(); });
+
+function showPanel(){
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  render();
+}
+
+/* ---------- 筛选与渲染 ---------- */
+function filtered(){
+  var f = document.getElementById("evFilter").value;
+  var kw = document.getElementById("kw").value.trim().toLowerCase();
+  return getLogs().filter(function(r){
+    if(f && r.event !== f) return false;
+    if(kw){
+      var hay = [r.content, r.page, r.pageTitle, r.uid, r.os, r.browser].join(" ").toLowerCase();
+      if(hay.indexOf(kw) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function render(){
+  var all = getLogs();
+  var pv = all.filter(r=>r.event==="page_view").length;
+  var uids = new Set(all.map(r=>r.uid).filter(Boolean));
+  var today = new Date(); today.setHours(0,0,0,0);
+  var todayN = all.filter(r=>r.createdAt && new Date(r.createdAt) >= today).length;
+  document.getElementById("stPv").textContent = pv;
+  document.getElementById("stUv").textContent = uids.size;
+  document.getElementById("stToday").textContent = todayN;
+  document.getElementById("stAll").textContent = all.length;
+
+  var data = filtered();
+  if(!data.length){ renderEmpty("当前筛选下暂无记录"); return; }
+
+  var html = data.map(function(r){
+    var ev = EV_NAME[r.event] || r.event;
+    var dev = [r.os, r.browser, r.screen].filter(Boolean).join(" · ");
+    var ref = r.referrer ? r.referrer.replace(/^https?:\/\//,"").slice(0,28) : "直接访问";
+    return "<tr>" +
+      "<td class='meta'>"+fmtTime(new Date(r.createdAt))+"</td>" +
+      "<td class='meta'>"+shortUid(r.uid)+"</td>" +
+      "<td class='meta'>"+escapeHtml(r.page)+"</td>" +
+      "<td><span class='ev'>"+ev+"</span></td>" +
+      "<td class='ct'>"+escapeHtml(r.content)+"</td>" +
+      "<td class='meta'>"+escapeHtml(dev)+"</td>" +
+      "<td class='meta'>"+escapeHtml(ref)+"</td>" +
+    "</tr>";
+  }).join("");
+  document.getElementById("tblBody").innerHTML = html;
+}
+
+function renderEmpty(msg){
+  document.getElementById("tblBody").innerHTML = '<tr><td colspan="7" class="empty">'+msg+'</td></tr>';
+}
+
+/* ---------- 导出 / 清空 ---------- */
+function csvEsc(v){
+  v = String(v==null?"":v);
+  if(/[",\n]/.test(v)) v = '"'+v.replace(/"/g,'""')+'"';
+  return v;
+}
+function exportCSV(){
+  var data = filtered();
+  if(!data.length){ alert("当前没有可导出的记录"); return; }
+  var head = ["时间","访客","页面","事件","内容","系统","浏览器","屏幕","来源"];
+  var lines = [head.map(csvEsc).join(",")];
+  data.forEach(function(r){
+    lines.push([
+      fmtTime(new Date(r.createdAt)), shortUid(r.uid), r.page,
+      EV_NAME[r.event]||r.event, r.content, r.os, r.browser, r.screen, r.referrer
+    ].map(csvEsc).join(","));
+  });
+  var blob = new Blob(["\ufeff"+lines.join("\n")], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "track_logs.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function clearLogs(){
+  if(!confirm("确定清空本机全部埋点记录？此操作不可恢复。")) return;
+  localStorage.removeItem(LOG_KEY);
+  render();
+}
+
+document.getElementById("refreshBtn").addEventListener("click", render);
+document.getElementById("exportBtn").addEventListener("click", exportCSV);
+document.getElementById("clearBtn").addEventListener("click", clearLogs);
+document.getElementById("evFilter").addEventListener("change", render);
+document.getElementById("kw").addEventListener("input", render);
+
+try{ if(sessionStorage.getItem(SESSION_KEY)==="1") showPanel(); }catch(e){}
+</script>
+</body>
+</html>
