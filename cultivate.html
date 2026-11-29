@@ -516,7 +516,7 @@ var $=function(id){return document.getElementById(id)};
 var lvlNo=$("lvlNo"),lvlName=$("lvlName"),lvlNext=$("lvlNext"),lvlRange=$("lvlRange");
 var prevLvl=$("prevLvl"),nextLvl=$("nextLvl"),phaseTabs=$("phaseTabs"),phaseTarget=$("phaseTarget");
 var speedInput=$("speed"),curInput=$("cur"),speedView=$("speedView"),speedSub=$("speedSub"),bonusTot=$("bonusTot");
-var baseBase=1, writing=false;
+var baseBase=1;
 
 function fmt(n){return Math.floor(n+1e-6).toLocaleString("en-US").replace(/,/g,",")}
 
@@ -571,7 +571,6 @@ function refreshBonus(){
   var final=Math.round((base+b.D+b.P/100)*100)/100;
   speedSub.textContent="基础 "+base+" + 数字 "+b.D.toFixed(2)+" · 加成 "+b.P+"%";
   speedView.textContent=final;
-  if(!writing){writing=true;speedInput.value=final;writing=false;}
   var rc=$("resultCard");
   if(rc && rc.style.display!=="none"){ $("resSpeed").textContent=final+" / 秒"; }
   return b;
@@ -676,7 +675,6 @@ phaseTabs.querySelectorAll("button").forEach(function(b){
 });
 document.querySelectorAll("#gongfa input").forEach(function(c){c.addEventListener("change",refreshBonus)});
 speedInput.addEventListener("input",function(){
-  if(writing) return;
   var v=parseFloat(speedInput.value);
   if(!isNaN(v)&&v>0){baseBase=v;}
   refreshBonus();
