@@ -519,15 +519,18 @@ function calc(){
   refreshBonus();
   var v=Math.round(baseBase*100)/100;
   var x=parseInt(curInput.value,10); if(isNaN(x)||x<0)x=0;
-  var current=r.th[p]+x;
+  var current=x;
   var next=REALMS[state.level]||null;
-  // 节点1：突破下一阶段
-  var t1,label1;
-  if(p<2){t1=r.th[p+1];label1="突破下一阶段"}
-  else{t1=next?next.th[0]:null;label1="突破下一境界"}
-  var rem1=t1===null?null:Math.max(0,t1-current);
-  // 节点2：晋级下一境界
-  var rem2=next?Math.max(0,next.th[0]-current):null;
+  // th[0]/th[1]/th[2] = 前期/中期/后期 阶段内容量；x 为当前阶段内进度
+  // 节点1：突破下一阶段 = 当前阶段剩余
+  var t1=r.th[p],label1=(p<2?"突破下一阶段":"突破下一境界");
+  var rem1=Math.max(0,t1-current);
+  // 节点2：晋级下一境界 = 当前阶段剩余 + 后续阶段容量
+  var rem2;
+  if(!next){rem2=null;}
+  else if(p===0){rem2=Math.max(0,(r.th[0]-current)+r.th[1]+r.th[2]);}
+  else if(p===1){rem2=Math.max(0,(r.th[1]-current)+r.th[2]);}
+  else{rem2=Math.max(0,r.th[2]-current);}
 
   $("resTitle").textContent=r.name+" · "+PHASE[p];
   $("resSpeed").textContent=v+" / 秒";
