@@ -297,8 +297,7 @@ tbody tr:hover{background:rgba(95,214,176,.09)}
 .ai-toggle.hero-ava:hover{opacity:.85}
 .ai-ic-img{width:42px;height:42px;border-radius:50%;object-fit:contain;display:block;background:transparent}
 .ai-ava-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.ai-blink{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;pointer-events:none;animation:eyeBlink 3s ease-in-out infinite}
-@keyframes eyeBlink{0%,90%,100%{opacity:0}93%,96%{opacity:1}}
+.ai-blink{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;pointer-events:none}
 .ai-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:stretch;justify-content:center;background:linear-gradient(180deg,rgba(3,10,12,.34) 0%,rgba(4,14,15,.46) 45%,rgba(2,8,9,.66) 100%),url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDvsbU8zoovbT0xJpyAcTUeJnnb") center/cover no-repeat;}
 
 .ai-overlay.open{display:flex}
@@ -621,6 +620,18 @@ function toggleRealmSub(btn){
   }
   window.addEventListener("popstate",function(){overlay.classList.remove("open");});
   document.getElementById("aiToggle").addEventListener("click",openPanel);
+  (function(){
+    var blink=document.querySelector(".ai-blink");
+    if(!blink)return;
+    function loop(){
+      var delay=1000+Math.random()*2500;
+      setTimeout(function(){
+        blink.style.opacity="1";
+        setTimeout(function(){blink.style.opacity="0";loop();},140);
+      },delay);
+    }
+    loop();
+  })();
   document.getElementById("aiClose").addEventListener("click",closePanel);
   overlay.addEventListener("click",function(e){if(e.target===overlay)closePanel();});
   document.getElementById("aiSend").addEventListener("click",function(){ask(input.value);});
