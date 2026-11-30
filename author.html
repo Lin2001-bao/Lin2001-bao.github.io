@@ -386,13 +386,13 @@ footer{
 }
 
 /* 音乐按钮 */
-#musicBtn{position:fixed;right:18px;bottom:24px;z-index:30;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#ff9ed2,#8f7bff);box-shadow:0 8px 22px rgba(150,110,255,.5),inset 0 0 0 2px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease,background .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
-#musicBtn .note{width:25px;height:25px;fill:#fff;transition:opacity .25s ease,transform .25s ease}
+#musicBtn{position:fixed;right:16px;bottom:20px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#ff9ed2,#8f7bff);box-shadow:0 6px 16px rgba(150,110,255,.5),inset 0 0 0 2px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease,background .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+#musicBtn .note{width:19px;height:19px;fill:#fff;transition:opacity .25s ease,transform .25s ease}
 #musicBtn.on{animation:mBreathe 2.4s ease-in-out infinite}
 #musicBtn.on .note{animation:mSpin 3.2s linear infinite}
-#musicBtn.on::before,#musicBtn.on::after{content:"♪";position:absolute;top:8px;font-size:13px;color:#fff;pointer-events:none;opacity:0}
-#musicBtn.on::before{left:9px;animation:mFloat 2.6s ease-out infinite}
-#musicBtn.on::after{right:9px;animation:mFloat 2.6s ease-out 1.3s infinite}
+#musicBtn.on::before,#musicBtn.on::after{content:"♪";position:absolute;top:7px;font-size:11px;color:#fff;pointer-events:none;opacity:0}
+#musicBtn.on::before{left:7px;animation:mFloat 2.6s ease-out infinite}
+#musicBtn.on::after{right:7px;animation:mFloat 2.6s ease-out 1.3s infinite}
 #musicBtn.off{background:linear-gradient(135deg,#5a5470,#3d3852);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 #musicBtn.off .note{opacity:.5}
 @keyframes mBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
