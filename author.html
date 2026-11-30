@@ -271,7 +271,7 @@ footer{
 
 /* 作者卡 */
 .profile{padding:34px 20px 30px;text-align:center;border-radius:26px;margin-bottom:14px}
-.ava-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 22px}
+.ava-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 22px;padding-bottom:26px}
 
 /* 呼吸光晕 */
 .ava-wrap::after{
@@ -287,8 +287,8 @@ footer{
   box-shadow:0 0 22px rgba(231,201,138,.35), 0 0 28px rgba(157,139,255,.3), inset 0 0 20px rgba(0,0,0,.35);
 }
 .ava.cp{object-position:42% 38%}
-.ava-col{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:2}
-.aname{font-family:"Noto Serif SC",serif;font-size:.95rem;letter-spacing:.05em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.ava-col{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.aname{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Noto Serif SC",serif;font-size:.95rem;letter-spacing:.05em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
 
 /* 仙侣徽章 + 翅膀飘带连接线 */
 .cp-badge{position:relative;z-index:3;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:0}
@@ -318,7 +318,7 @@ footer{
   display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;
   background:rgba(122,102,214,.12);border:1px solid rgba(184,164,255,.22);
 }
-.row .k{font-size:.76rem;color:rgba(228,224,247,.68);flex:0 0 auto;letter-spacing:.08em}
+.row .k{font-size:.76rem;color:rgba(228,224,247,.68);flex:0 0 auto;width:5.8em;white-space:nowrap;letter-spacing:.08em}
 .row .v{flex:1;text-align:left;font-size:.9rem;color:#fff;font-family:"Noto Serif SC",serif}
 .row .copy{
   flex:0 0 auto;font-size:.72rem;color:#e6e0ff;padding:5px 11px;border-radius:8px;cursor:pointer;
