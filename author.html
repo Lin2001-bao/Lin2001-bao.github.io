@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>联系作者 · 会玩修仙</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
@@ -307,14 +307,14 @@ footer{
 .cup-mask{position:fixed;inset:0;z-index:60;background:rgba(10,8,26,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
 .cup-mask.open{display:flex}
 .cup-card{max-width:520px;width:100%;background:#141233;border-radius:22px;border:1px solid rgba(231,201,138,.4);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);position:relative}
-.cup-card img{width:100%;display:block}
+.cup-card img{width:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .cup-days{position:absolute;top:79%;left:0;right:0;text-align:center;font-family:"Noto Serif SC",serif;color:#fff;letter-spacing:.08em;font-size:.85rem;font-weight:600;text-shadow:0 0 6px rgba(255,157,184,.9),0 0 12px rgba(255,157,184,.6),0 0 20px rgba(255,120,160,.45)}
 .cup-days b{color:#ffe9b8}
 .cup-close{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
 .wx-mask{position:fixed;inset:0;z-index:70;background:rgba(10,8,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
 .wx-mask.open{display:flex}
 .wx-card{position:relative;max-width:340px;width:100%;background:#141233;border-radius:22px;border:1px solid rgba(231,201,138,.4);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.wx-card img{width:100%;display:block}
+.wx-card img{width:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .wx-tip{padding:14px 18px 18px;text-align:center;font-size:.82rem;color:rgba(232,228,247,.9);line-height:1.6}
 .wx-tip b{color:#ffe9b8}
 .wx-tip .sub{display:block;margin-top:6px;font-size:.72rem;color:rgba(228,224,247,.62)}
@@ -415,7 +415,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 
     <div class="info">
       <div class="row"><span class="k">作者会玩ID</span><span class="v">Soi666</span><span class="copy" onclick="cpWanbaBtn(this,'Soi666')">复制</span></div>
-      <div class="row"><span class="k">作者微信 ID</span><span class="v wxlink" onclick="wxTap()">Star_Lin24</span><span class="copy wx" onclick="cpWxBtn(this)">复制</span></div>
+      <div class="row"><span class="k">作者微信ID</span><span class="v wxlink" onclick="wxTap()">Star_Lin24</span><span class="copy wx" onclick="cpWxBtn(this)">复制</span></div>
     </div>
   </div>
 
@@ -467,9 +467,6 @@ function copyWx(v){
   } else { fallback(v,noop); }
 }
 function launchWx(){ try{ window.location.href='weixin://'; }catch(e){} }
-function launchWanba(){
-  try{ window.location.href='intent://#Intent;package=com.wepie.weplay;end'; }catch(e){}
-}
 function clearWxTimer(){ if(wxTimer){clearTimeout(wxTimer); wxTimer=null;} }
 function wxTap(){
   const v='Star_Lin24';
@@ -486,7 +483,7 @@ function cpWxBtn(el){
   } else { fallback(v,done); }
 }
 function cpWanbaBtn(el,v){
-  const done=()=>{ el.textContent='已复制'; setTimeout(()=>{el.textContent='复制';},1200); launchWanba(); };
+  const done=()=>{ el.textContent='已复制'; setTimeout(()=>{el.textContent='复制';},1200); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(v).then(done).catch(()=>{ fallback(v,done); });
   } else { fallback(v,done); }
