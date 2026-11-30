@@ -615,6 +615,7 @@ fillDays();
   var audio=document.getElementById('bgm');
   var btn=document.getElementById('musicBtn');
   if(!audio||!btn)return;
+  audio.volume=0.45;
   function setState(){
     if(audio.paused){
       btn.classList.remove('on');btn.classList.add('off');
@@ -630,6 +631,11 @@ fillDays();
   });
   audio.addEventListener('play',setState);
   audio.addEventListener('pause',setState);
+  function stopBgm(){audio.pause();}
+  var back=document.querySelector('.back');
+  if(back){back.addEventListener('click',stopBgm);}
+  window.addEventListener('pagehide',stopBgm);
+  window.addEventListener('beforeunload',stopBgm);
   playBgm();
   function once(){if(audio.paused)playBgm();
     document.removeEventListener('pointerdown',once);
