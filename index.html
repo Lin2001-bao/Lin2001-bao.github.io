@@ -695,13 +695,6 @@ function toggleRealmSub(btn){
       fetch(url).then(function(r){return r.json();}).then(function(d){clearTimeout(t);res(d);},function(e){clearTimeout(t);rej(e);});
     });
   }
-  function geoPos(){
-    return new Promise(function(res,rej){
-      if(!navigator.geolocation) return rej(new Error('no-geo'));
-      var t=setTimeout(function(){rej(new Error('geo-timeout'));},6000);
-      navigator.geolocation.getCurrentPosition(function(p){clearTimeout(t);res({latitude:p.coords.latitude,longitude:p.coords.longitude});},function(){clearTimeout(t);rej(new Error('geo-denied'));},{timeout:5000,maximumAge:600000});
-    });
-  }
   function ipPos(){
     return fetchJSON('https://ipwho.is/',8000).then(function(ip){
       if(!ip || ip.success===false || ip.latitude==null || ip.longitude==null) throw new Error('loc');
@@ -709,7 +702,7 @@ function toggleRealmSub(btn){
     });
   }
   function init(){
-    geoPos().catch(ipPos).then(function(loc){
+    ipPos().then(function(loc){
       var u='https://api.open-meteo.com/v1/forecast?latitude='+loc.latitude+'&longitude='+loc.longitude+'&current=weathercode,snowfall,precipitation,temperature_2m';
       return fetchJSON(u, 8000);
     }).then(function(w){
