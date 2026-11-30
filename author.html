@@ -385,6 +385,20 @@ footer{
   100%{transform:translate3d(0,106vh,0)}
 }
 
+/* 音乐按钮 */
+#musicBtn{position:fixed;right:18px;bottom:24px;z-index:30;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#ff9ed2,#8f7bff);box-shadow:0 8px 22px rgba(150,110,255,.5),inset 0 0 0 2px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease,background .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+#musicBtn .note{width:25px;height:25px;fill:#fff;transition:opacity .25s ease,transform .25s ease}
+#musicBtn.on{animation:mBreathe 2.4s ease-in-out infinite}
+#musicBtn.on .note{animation:mSpin 3.2s linear infinite}
+#musicBtn.on::before,#musicBtn.on::after{content:"♪";position:absolute;top:8px;font-size:13px;color:#fff;pointer-events:none;opacity:0}
+#musicBtn.on::before{left:9px;animation:mFloat 2.6s ease-out infinite}
+#musicBtn.on::after{right:9px;animation:mFloat 2.6s ease-out 1.3s infinite}
+#musicBtn.off{background:linear-gradient(135deg,#5a5470,#3d3852);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#musicBtn.off .note{opacity:.5}
+@keyframes mBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes mSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes mFloat{0%{opacity:0;transform:translateY(0) scale(.7)}30%{opacity:.95}100%{opacity:0;transform:translateY(-24px) scale(1.15)}}
+
 </style>
 <style id="contrast-fix">
 .glass{background:linear-gradient(180deg,rgba(24,20,52,.44),rgba(14,12,34,.58))!important}
@@ -590,6 +604,41 @@ fillDays();
     if(parseFloat(size)>4.2){ s.style.boxShadow='0 0 6px rgba(255,255,255,.6)'; }
     box.appendChild(s);
   }
+})();
+</script>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" class="on" aria-label="关闭音乐">
+  <svg class="note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+</button>
+<script>
+(function(){
+  var audio=document.getElementById('bgm');
+  var btn=document.getElementById('musicBtn');
+  if(!audio||!btn)return;
+  function setState(){
+    if(audio.paused){
+      btn.classList.remove('on');btn.classList.add('off');
+      btn.setAttribute('aria-label','开启音乐');
+    }else{
+      btn.classList.add('on');btn.classList.remove('off');
+      btn.setAttribute('aria-label','关闭音乐');
+    }
+  }
+  function playBgm(){var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+  btn.addEventListener('click',function(){
+    if(audio.paused){audio.play().catch(function(){});}else{audio.pause();}
+  });
+  audio.addEventListener('play',setState);
+  audio.addEventListener('pause',setState);
+  playBgm();
+  function once(){if(audio.paused)playBgm();
+    document.removeEventListener('pointerdown',once);
+    document.removeEventListener('touchstart',once);
+    document.removeEventListener('keydown',once);}
+  document.addEventListener('pointerdown',once);
+  document.addEventListener('touchstart',once);
+  document.addEventListener('keydown',once);
+  setState();
 })();
 </script>
 </body>
