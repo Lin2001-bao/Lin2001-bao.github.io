@@ -93,7 +93,8 @@ body::after{
 .row-item .val{font-weight:700;font-size:1rem;font-family:"Noto Serif SC",serif}
 .val.atk{color:#7ef0c8;text-shadow:0 0 14px rgba(95,214,176,.4)}
 .val.def{color:#ffab9a;text-shadow:0 0 14px rgba(255,120,105,.35)}
-.gnote{text-align:center;color:var(--muted);font-size:.78rem;margin-top:6px}
+.gnote{text-align:center;color:#93a29e;font-size:.78rem;margin-top:6px}
+.gnote .pm{font-size:.62rem}
 .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:22px 0}
 
 footer{
@@ -126,7 +127,7 @@ footer{
       <div class="ghead">同阵营</div>
       <div class="row-item"><span class="lab">克制对方</span><span class="val atk" id="sameAtk">0</span></div>
       <div class="row-item"><span class="lab">被对方克制</span><span class="val def" id="sameDef">0</span></div>
-      <div class="gnote">属性加成 ±5%</div>
+      <div class="gnote">属性加成 <span class="pm">±</span>5%</div>
     </div>
 
     <div class="divider"></div>
@@ -135,7 +136,7 @@ footer{
       <div class="ghead">不同阵营</div>
       <div class="row-item"><span class="lab">克制对方</span><span class="val atk" id="diffAtk">0</span></div>
       <div class="row-item"><span class="lab">被对方克制</span><span class="val def" id="diffDef">0</span></div>
-      <div class="gnote">属性加成 ±10%</div>
+      <div class="gnote">属性加成 <span class="pm">±</span>10%</div>
     </div>
   </div>
 
