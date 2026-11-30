@@ -354,7 +354,7 @@ footer{
 
 /* 冬季雪花 */
 #snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;color-scheme:light}
-#snow .snow{position:absolute;top:-12px;border-radius:50%;background-color:#fff;background-image:radial-gradient(circle,#fff 0%,#fff 100%);opacity:.7;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#snow .snow{position:absolute;top:-12px;border-radius:50%;background-repeat:no-repeat;background-size:100% 100%;opacity:.7;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @keyframes snowFall{
   0%{transform:translate3d(0,-6vh,0)}
   25%{transform:translate3d(var(--swing),30vh,0)}
@@ -664,6 +664,7 @@ function toggleRealmSub(btn){
 <script>
 (function(){
   var box=document.getElementById('snow'); if(!box)return;
+  var DOT='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 10 10\'><circle cx=\'5\' cy=\'5\' r=\'5\' fill=\'%23ffffff\'/></svg>';
   var n=Math.min(70, Math.max(36, Math.round(window.innerWidth/16)));
   for(var i=0;i<n;i++){
     var s=document.createElement('span');
@@ -675,6 +676,7 @@ function toggleRealmSub(btn){
     s.style.left=(Math.random()*100).toFixed(2)+'%';
     s.style.width=size+'px';
     s.style.height=size+'px';
+    s.style.backgroundImage='url("'+DOT+'")';
     s.style.opacity=(Math.random()*0.55+0.25).toFixed(2);
     s.style.setProperty('--swing', swing+'px');
     s.style.animationDuration=dur+'s';
