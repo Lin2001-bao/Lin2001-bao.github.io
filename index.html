@@ -694,14 +694,32 @@ function toggleRealmSub(btn){
       fetch(url).then(function(r){return r.json();}).then(function(d){clearTimeout(t);res(d);},function(e){clearTimeout(t);rej(e);});
     });
   }
-  function init(){
-    fetchJSON('https://ipwho.is/', 8000).then(function(ip){
+  function geoPos(){
+    return new Promise(function(res,rej){
+      if(!navigator.geolocation) return rej(new Error('no-geo'));
+      var t=setTimeout(function(){rej(new Error('geo-timeout'));},6000);
+      navigator.geolocation.getCurrentPosition(function(p){clearTimeout(t);res({latitude:p.coords.latitude,longitude:p.coords.longitude});},function(){clearTimeout(t);rej(new Error('geo-denied'));},{timeout:5000,maximumAge:600000});
+    });
+  }
+  function ipPos(){
+    return fetchJSON('https://ipwho.is/',8000).then(function(ip){
       if(!ip || ip.success===false || ip.latitude==null || ip.longitude==null) throw new Error('loc');
-      var u='https://api.open-meteo.com/v1/forecast?latitude='+ip.latitude+'&longitude='+ip.longitude+'&current=weathercode';
+      return {latitude:ip.latitude,longitude:ip.longitude};
+    });
+  }
+  function init(){
+    geoPos().catch(ipPos).then(function(loc){
+      var u='https://api.open-meteo.com/v1/forecast?latitude='+loc.latitude+'&longitude='+loc.longitude+'&current=weathercode,snowfall,precipitation,temperature_2m';
       return fetchJSON(u, 8000);
     }).then(function(w){
-      var code=w && w.current && w.current.weathercode;
-      if(code!=null && SNOW[code]) startSnow();
+      var c=w && w.current; if(!c) return;
+      var code=c.weathercode;
+      var snow=parseFloat(c.snowfall)||0;
+      var precip=parseFloat(c.precipitation)||0;
+      var temp=c.temperature_2m;
+      // 降雪：命中降雪码 / 有降雪量 / 零摄氏度以下仍有降水（覆盖被标成毛毛雨的雪粒、雨夹雪）
+      var isSnow=SNOW[code] || snow>0 || (precip>0 && temp!=null && temp<=0);
+      if(isSnow) startSnow();
     }).catch(function(){ /* 无雪、定位或天气查询失败：静默不显示雪花 */ });
   }
   init();
