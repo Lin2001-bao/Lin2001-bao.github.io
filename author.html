@@ -374,6 +374,17 @@ footer{
 .biz .it.gold{background:rgba(231,201,138,.16);border-color:rgba(231,201,138,.5);color:#f7e8c8;cursor:pointer;transition:.25s}
 .biz .it.gold:active{background:rgba(231,201,138,.28)}
 
+/* 冬季雪花 */
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;color-scheme:light}
+#snow .snow{position:absolute;top:-12px;border-radius:50%;background-repeat:no-repeat;background-size:100% 100%;opacity:.7;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-6vh,0)}
+  25%{transform:translate3d(var(--swing),30vh,0)}
+  50%{transform:translate3d(calc(var(--swing) * -1),60vh,0)}
+  75%{transform:translate3d(var(--swing),85vh,0)}
+  100%{transform:translate3d(0,106vh,0)}
+}
+
 </style>
 <style id="contrast-fix">
 .glass{background:linear-gradient(180deg,rgba(24,20,52,.44),rgba(14,12,34,.58))!important}
@@ -388,6 +399,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <div class="stars" id="stars"></div>
 <div class="wrap">
   <div class="topbar">
@@ -555,5 +567,30 @@ fillDays();
       <div class="biz-foot"><button class="like-btn up" id="likeBtn" onclick="likeBiz()" aria-label="点赞"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button><button class="like-btn down" id="dislikeBtn" onclick="dislikeBiz()" aria-label="倒赞"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button></div>
     </div>
   </div>
+<script>
+(function(){
+  var box=document.getElementById('snow'); if(!box)return;
+  var DOT='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 10 10\'><circle cx=\'5\' cy=\'5\' r=\'5\' fill=\'%23ffffff\'/></svg>';
+  var n=Math.min(70, Math.max(36, Math.round(window.innerWidth/16)));
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');
+    s.className='snow';
+    var size=(Math.random()*3.4+1.6).toFixed(1);
+    var dur=(Math.random()*7+7).toFixed(2);
+    var delay=(-Math.random()*parseFloat(dur)).toFixed(2);
+    var swing=(Math.random()*50-25).toFixed(1);
+    s.style.left=(Math.random()*100).toFixed(2)+'%';
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.backgroundImage='url("'+DOT+'")';
+    s.style.opacity=(Math.random()*0.55+0.25).toFixed(2);
+    s.style.setProperty('--swing', swing+'px');
+    s.style.animationDuration=dur+'s';
+    s.style.animationDelay=delay+'s';
+    if(parseFloat(size)>4.2){ s.style.boxShadow='0 0 6px rgba(255,255,255,.6)'; }
+    box.appendChild(s);
+  }
+})();
+</script>
 </body>
 </html>

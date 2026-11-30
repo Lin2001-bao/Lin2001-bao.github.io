@@ -666,57 +666,25 @@ function toggleRealmSub(btn){
 (function(){
   var box=document.getElementById('snow'); if(!box)return;
   var DOT='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 10 10\'><circle cx=\'5\' cy=\'5\' r=\'5\' fill=\'%23ffffff\'/></svg>';
-  function startSnow(){
-    var n=Math.min(70, Math.max(36, Math.round(window.innerWidth/16)));
-    for(var i=0;i<n;i++){
-      var s=document.createElement('span');
-      s.className='snow';
-      var size=(Math.random()*3.4+1.6).toFixed(1);
-      var dur=(Math.random()*7+7).toFixed(2);
-      var delay=(-Math.random()*parseFloat(dur)).toFixed(2);
-      var swing=(Math.random()*50-25).toFixed(1);
-      s.style.left=(Math.random()*100).toFixed(2)+'%';
-      s.style.width=size+'px';
-      s.style.height=size+'px';
-      s.style.backgroundImage='url("'+DOT+'")';
-      s.style.opacity=(Math.random()*0.55+0.25).toFixed(2);
-      s.style.setProperty('--swing', swing+'px');
-      s.style.animationDuration=dur+'s';
-      s.style.animationDelay=delay+'s';
-      if(parseFloat(size)>4.2){ s.style.boxShadow='0 0 6px rgba(255,255,255,.6)'; }
-      box.appendChild(s);
-    }
+  var n=Math.min(70, Math.max(36, Math.round(window.innerWidth/16)));
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');
+    s.className='snow';
+    var size=(Math.random()*3.4+1.6).toFixed(1);
+    var dur=(Math.random()*7+7).toFixed(2);
+    var delay=(-Math.random()*parseFloat(dur)).toFixed(2);
+    var swing=(Math.random()*50-25).toFixed(1);
+    s.style.left=(Math.random()*100).toFixed(2)+'%';
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.backgroundImage='url("'+DOT+'")';
+    s.style.opacity=(Math.random()*0.55+0.25).toFixed(2);
+    s.style.setProperty('--swing', swing+'px');
+    s.style.animationDuration=dur+'s';
+    s.style.animationDelay=delay+'s';
+    if(parseFloat(size)>4.2){ s.style.boxShadow='0 0 6px rgba(255,255,255,.6)'; }
+    box.appendChild(s);
   }
-  // WMO 降雪码：71 轻雪 73 中雪 75 强雪 77 雪粒 85 轻阵雪 86 强阵雪
-  var SNOW={71:1,73:1,75:1,77:1,85:1,86:1};
-  function fetchJSON(url, ms){
-    return new Promise(function(res,rej){
-      var t=setTimeout(function(){rej(new Error('timeout'));}, ms);
-      fetch(url).then(function(r){return r.json();}).then(function(d){clearTimeout(t);res(d);},function(e){clearTimeout(t);rej(e);});
-    });
-  }
-  function ipPos(){
-    return fetchJSON('https://ipwho.is/',8000).then(function(ip){
-      if(!ip || ip.success===false || ip.latitude==null || ip.longitude==null) throw new Error('loc');
-      return {latitude:ip.latitude,longitude:ip.longitude};
-    });
-  }
-  function init(){
-    ipPos().then(function(loc){
-      var u='https://api.open-meteo.com/v1/forecast?latitude='+loc.latitude+'&longitude='+loc.longitude+'&current=weathercode,snowfall,precipitation,temperature_2m';
-      return fetchJSON(u, 8000);
-    }).then(function(w){
-      var c=w && w.current; if(!c) return;
-      var code=c.weathercode;
-      var snow=parseFloat(c.snowfall)||0;
-      var precip=parseFloat(c.precipitation)||0;
-      var temp=c.temperature_2m;
-      // 降雪：命中降雪码 / 有降雪量 / 零摄氏度以下仍有降水（覆盖被标成毛毛雨的雪粒、雨夹雪）
-      var isSnow=SNOW[code] || snow>0 || (precip>0 && temp!=null && temp<=0);
-      if(isSnow) startSnow();
-    }).catch(function(){ /* 无雪、定位或天气查询失败：静默不显示雪花 */ });
-  }
-  init();
 })();
 </script>
 </div>
