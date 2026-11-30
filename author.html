@@ -611,7 +611,7 @@ fillDays();
 })();
 </script>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<button id="musicBtn" class="on" aria-label="关闭音乐">
+<button id="musicBtn" class="off" aria-label="开启音乐">
   <svg class="note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
 </button>
 <script>
@@ -620,6 +620,7 @@ fillDays();
   var btn=document.getElementById('musicBtn');
   if(!audio||!btn)return;
   audio.volume=0.45;
+  audio.pause();
   function setState(){
     if(audio.paused){
       btn.classList.remove('on');btn.classList.add('off');
@@ -629,7 +630,6 @@ fillDays();
       btn.setAttribute('aria-label','关闭音乐');
     }
   }
-  function playBgm(){var p=audio.play();if(p&&p.catch)p.catch(function(){});}
   btn.addEventListener('click',function(){
     if(audio.paused){audio.play().catch(function(){});}else{audio.pause();}
   });
@@ -642,14 +642,6 @@ fillDays();
   window.addEventListener('pagehide',stopBgm);
   window.addEventListener('beforeunload',stopBgm);
   window.addEventListener('pageshow',function(e){if(e.persisted)stopBgm();});
-  playBgm();
-  function once(){if(audio.paused)playBgm();
-    document.removeEventListener('pointerdown',once);
-    document.removeEventListener('touchstart',once);
-    document.removeEventListener('keydown',once);}
-  document.addEventListener('pointerdown',once);
-  document.addEventListener('touchstart',once);
-  document.addEventListener('keydown',once);
   setState();
 })();
 </script>
