@@ -638,8 +638,10 @@ fillDays();
   function stopBgm(){audio.pause();}
   var back=document.querySelector('.back');
   if(back){back.addEventListener('click',stopBgm);}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopBgm();});
   window.addEventListener('pagehide',stopBgm);
   window.addEventListener('beforeunload',stopBgm);
+  window.addEventListener('pageshow',function(e){if(e.persisted)stopBgm();});
   playBgm();
   function once(){if(audio.paused)playBgm();
     document.removeEventListener('pointerdown',once);
