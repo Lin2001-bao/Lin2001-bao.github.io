@@ -353,8 +353,8 @@ footer{
 }
 
 /* 冬季雪花 */
-#snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-#snow .snow{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.7;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite}
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;color-scheme:light}
+#snow .snow{position:absolute;top:-12px;border-radius:50%;background-color:#fff;background-image:radial-gradient(circle,#fff 0%,#fff 100%);opacity:.7;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @keyframes snowFall{
   0%{transform:translate3d(0,-6vh,0)}
   25%{transform:translate3d(var(--swing),30vh,0)}
