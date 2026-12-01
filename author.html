@@ -561,11 +561,10 @@ function openWx(){document.getElementById('wxMask').classList.add('open');}
 function closeWx(){clearWxTimer();document.getElementById('wxMask').classList.remove('open');}
 function wxMaskClose(e){if(e.target.id==='wxMask')closeWx();}
 var LIKE_MSG=['这波操作 666','这波狗粮我吃了'];
-var BIZ_DISLIKE_KEY='bizDisliked', bizDislikedFlag=false;
+var bizDislikedFlag=false;
 function bizRand(arr){return arr[Math.floor(Math.random()*arr.length)];}
-function bizIsDisliked(){ try{ return localStorage.getItem(BIZ_DISLIKE_KEY)==='1'; }catch(e){ return false; } }
 function openBiz(){
-  if(bizIsDisliked()) return;
+  try{ localStorage.removeItem('bizDisliked'); }catch(e){}
   bizDislikedFlag=false;
   var l=document.getElementById('likeBtn'), d=document.getElementById('dislikeBtn');
   l.classList.remove('liked','locked'); d.classList.remove('disliked');
@@ -708,7 +707,7 @@ function bizFloat(text,kind){
   setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2100);
 }
 function likeBiz(){
-  if(bizDislikedFlag||bizIsDisliked()) return;
+  if(bizDislikedFlag) return;
   var b=document.getElementById('likeBtn'), d=document.getElementById('dislikeBtn');
   b.classList.add('liked'); d.classList.remove('disliked');
   bizFloat(bizRand(LIKE_MSG),'up');
@@ -718,9 +717,8 @@ function dislikeBiz(){
   bizDislikedFlag=true;
   var b=document.getElementById('dislikeBtn'), l=document.getElementById('likeBtn');
   b.classList.add('disliked'); l.classList.remove('liked'); l.classList.add('locked');
-  try{ localStorage.setItem(BIZ_DISLIKE_KEY,'1'); }catch(e){}
-  bizFloat('吵到你了吗？那你别看了。','down');
-  setTimeout(closeBiz,1300);
+  bizFloat('吵到我了 我不看了 哼！','down');
+  setTimeout(closeBiz,1700);
 }
 fillDays();
 (function(){var box=document.getElementById('stars');if(!box)return;var n=70;for(var i=0;i<n;i++){var s=document.createElement('i');var sz=Math.random()*2.2+.8;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3.4)+'s';s.style.animationDuration=(2.6+Math.random()*3)+'s';if(Math.random()>.6)s.style.background='rgba(216,200,255,.9)';box.appendChild(s);}})();
