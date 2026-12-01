@@ -338,6 +338,7 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
 .like-btn.liked .ic{transform:scale(1.15);animation:likePop .4s ease}
 .like-btn.disliked{background:rgba(120,150,210,.22);border-color:rgba(150,175,230,.6);color:#a9c2ff}
 .like-btn.disliked .ic{transform:rotate(180deg) scale(1.15);animation:likePop .4s ease}
+.like-btn.locked{opacity:.35;pointer-events:none}
 @keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
 .float-layer{position:absolute;left:0;right:0;bottom:86px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:6;padding:0 20px}
 .float-msg{max-width:88%;padding:9px 15px;border-radius:14px;font-size:.82rem;line-height:1.5;text-align:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:floatUp 2.1s ease forwards}
@@ -560,11 +561,14 @@ function openWx(){document.getElementById('wxMask').classList.add('open');}
 function closeWx(){clearWxTimer();document.getElementById('wxMask').classList.remove('open');}
 function wxMaskClose(e){if(e.target.id==='wxMask')closeWx();}
 var LIKE_MSG=['这波操作 666','这波狗粮我吃了'];
-var DISLIKE_MSG=['求你们别撒狗粮了，我快吃撑了。','你们的幸福可以小声一点吗？吵到我了。'];
+var BIZ_DISLIKE_KEY='bizDisliked', bizDislikedFlag=false;
 function bizRand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function bizIsDisliked(){ try{ return localStorage.getItem(BIZ_DISLIKE_KEY)==='1'; }catch(e){ return false; } }
 function openBiz(){
+  if(bizIsDisliked()) return;
+  bizDislikedFlag=false;
   var l=document.getElementById('likeBtn'), d=document.getElementById('dislikeBtn');
-  l.classList.remove('liked'); d.classList.remove('disliked');
+  l.classList.remove('liked','locked'); d.classList.remove('disliked');
   var layer=document.getElementById('floatLayer'); if(layer)layer.innerHTML='';
   document.getElementById('bizMask').classList.add('open');
 }
@@ -704,14 +708,19 @@ function bizFloat(text,kind){
   setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2100);
 }
 function likeBiz(){
+  if(bizDislikedFlag||bizIsDisliked()) return;
   var b=document.getElementById('likeBtn'), d=document.getElementById('dislikeBtn');
   b.classList.add('liked'); d.classList.remove('disliked');
   bizFloat(bizRand(LIKE_MSG),'up');
 }
 function dislikeBiz(){
+  if(bizDislikedFlag) return;
+  bizDislikedFlag=true;
   var b=document.getElementById('dislikeBtn'), l=document.getElementById('likeBtn');
-  b.classList.add('disliked'); l.classList.remove('liked');
-  bizFloat(bizRand(DISLIKE_MSG),'down');
+  b.classList.add('disliked'); l.classList.remove('liked'); l.classList.add('locked');
+  try{ localStorage.setItem(BIZ_DISLIKE_KEY,'1'); }catch(e){}
+  bizFloat('吵到你了吗？那你别看了。','down');
+  setTimeout(closeBiz,1300);
 }
 fillDays();
 (function(){var box=document.getElementById('stars');if(!box)return;var n=70;for(var i=0;i<n;i++){var s=document.createElement('i');var sz=Math.random()*2.2+.8;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3.4)+'s';s.style.animationDuration=(2.6+Math.random()*3)+'s';if(Math.random()>.6)s.style.background='rgba(216,200,255,.9)';box.appendChild(s);}})();
