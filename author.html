@@ -355,6 +355,20 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
 .photo-cap{padding:16px 18px 20px;text-align:center}
 .cap-main{font-family:"Noto Serif SC",serif;font-size:1.05rem;letter-spacing:.06em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .cap-sub{margin-top:7px;font-size:.76rem;line-height:1.6;color:rgba(232,228,247,.72);letter-spacing:.04em}
+/* 好看/不好看 躲不掉互动 */
+.ask-row{margin-top:15px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ask-q{font-family:"Noto Serif SC",serif;font-size:1rem;letter-spacing:.06em;color:#ffe9b8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.ask-btns{position:relative;display:flex;gap:14px;align-items:center;justify-content:center;min-height:44px}
+.ask-yes{padding:10px 24px;border:none;border-radius:50px;font-size:.9rem;font-weight:600;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#ff6b8b,#ff9eb8);box-shadow:0 5px 16px rgba(255,107,139,.45);transition:transform .25s ease,box-shadow .25s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ask-yes:hover{box-shadow:0 8px 24px rgba(255,107,139,.6)}
+.ask-no{padding:10px 20px;border:none;border-radius:50px;font-size:.85rem;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#8a8699,#b3afc0);box-shadow:0 5px 14px rgba(0,0,0,.3);transition:left .12s ease,top .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:90}
+.ask-no.runaway{position:fixed;margin:0}
+.ask-count{font-size:.72rem;color:rgba(232,228,247,.6);min-height:1em}
+.ask-done{margin-top:15px;font-family:"Noto Serif SC",serif;font-size:1rem;color:#ffd9e6;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.emoji-burst{position:fixed;z-index:95;font-size:28px;pointer-events:none;animation:burstPop 1s ease forwards}
+@keyframes burstPop{0%{transform:translate(-50%,-50%) scale(0) rotate(0)}100%{transform:translate(-50%,-50%) scale(2) rotate(360deg);opacity:0}}
+.heart-rain{position:fixed;top:-30px;z-index:95;font-size:18px;pointer-events:none;animation:heartFall 2.4s linear forwards}
+@keyframes heartFall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
 .photo-intro{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 10px}
 .intro-title{font-family:"Noto Serif SC",serif;font-size:1.18rem;letter-spacing:.08em;color:#fff;line-height:1.6;text-shadow:0 2px 14px rgba(0,0,0,.5);animation:introFade .6s ease}
 .intro-sub{font-size:.8rem;letter-spacing:.12em;color:rgba(231,201,138,.85)}
@@ -568,10 +582,83 @@ function pShowCard(src,main,sub){
   document.getElementById('photoImg').src=src;
   document.getElementById('capMain').textContent=main;
   document.getElementById('capSub').textContent=sub;
+  pResetAsk();
 }
 function pOpen(){ document.getElementById('photoMask').classList.add('open'); }
-function closePhoto(){ pClear(); document.getElementById('photoMask').classList.remove('open'); }
+function closePhoto(){ pClear(); pResetAsk(); document.getElementById('photoMask').classList.remove('open'); }
 function photoMaskClose(e){ if(e.target.id==='photoMask')closePhoto(); }
+
+/* 好看/不好看 躲不掉互动 */
+var askAttempts=0, yesScale=1, askSolved=false, lastEscape=0;
+function pResetAsk(){
+  askAttempts=0; yesScale=1; askSolved=false;
+  var y=document.getElementById('yesBtn'), n=document.getElementById('noBtn');
+  y.style.transform='';
+  n.classList.remove('runaway'); n.style.position=''; n.style.left=''; n.style.top='';
+  document.getElementById('askRow').style.display='none';
+  document.getElementById('askDone').style.display='none';
+  document.getElementById('askCount').textContent='';
+}
+function pShowAsk(show){
+  document.getElementById('askRow').style.display=show?'flex':'none';
+  document.getElementById('askDone').style.display='none';
+}
+function askEscape(){
+  var n=document.getElementById('noBtn'), pad=16;
+  var maxX=Math.max(pad,window.innerWidth-n.offsetWidth-pad);
+  var maxY=Math.max(pad,window.innerHeight-n.offsetHeight-pad);
+  n.classList.add('runaway');
+  n.style.left=(pad+Math.random()*(maxX-pad))+'px';
+  n.style.top=(pad+Math.random()*(maxY-pad))+'px';
+}
+function bumpYes(){
+  yesScale=Math.min(1.6,yesScale+0.18);
+  document.getElementById('yesBtn').style.transform='scale('+yesScale.toFixed(2)+')';
+}
+function askCountText(){
+  document.getElementById('askCount').textContent= askAttempts>0 ? ('嘴硬 '+askAttempts+' 次了哦，这按钮你点不到的～') : '';
+}
+function askNear(x,y){
+  if(askSolved) return;
+  var mask=document.getElementById('photoMask');
+  if(!mask.classList.contains('open')) return;
+  var n=document.getElementById('noBtn'), r=n.getBoundingClientRect();
+  var cx=r.left+r.width/2, cy=r.top+r.height/2;
+  if(Math.hypot(x-cx,y-cy)<90){
+    var now=Date.now(); if(now-lastEscape<180) return; lastEscape=now;
+    askAttempts++; askCountText(); askEscape(); bumpYes();
+  }
+}
+function askNo(){
+  if(askSolved) return;
+  var now=Date.now(); if(now-lastEscape<150) return; lastEscape=now;
+  askAttempts++; askCountText(); askEscape(); bumpYes(); emojiBurst();
+}
+function askSayYes(){
+  if(askSolved) return; askSolved=true;
+  document.getElementById('askRow').style.display='none';
+  var d=document.getElementById('askDone');
+  d.textContent='就知道你眼光最好啦 ❤️'; d.style.display='block';
+  heartRain();
+}
+function emojiBurst(){
+  var m=document.getElementById('photoMask'), e=document.createElement('div');
+  e.className='emoji-burst'; e.textContent='🙈';
+  e.style.left=(window.innerWidth/2)+'px'; e.style.top=(window.innerHeight/2)+'px';
+  m.appendChild(e); setTimeout(function(){e.remove();},1000);
+}
+function heartRain(){
+  var m=document.getElementById('photoMask');
+  for(var i=0;i<12;i++){
+    var h=document.createElement('div'); h.className='heart-rain'; h.textContent='❤️';
+    h.style.left=Math.random()*window.innerWidth+'px';
+    h.style.animationDelay=(Math.random()*0.8)+'s';
+    m.appendChild(h); setTimeout(function(el){el.remove();},2600,h);
+  }
+}
+document.addEventListener('mousemove',function(e){ askNear(e.clientX,e.clientY); });
+document.addEventListener('touchstart',function(e){ if(e.touches[0]) askNear(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+document.addEventListener('touchmove',function(e){ if(e.touches[0]) askNear(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
 var CAT_LIST=[
   {img:'cat1.webp', main:'作者正在闭关调息', sub:'无事勿扰，惊扰到他修炼，后果自负'},
   {img:'cat2.webp', main:'摸鱼间隙，作者陷入沉思', sub:'今日份的忧郁，已由小猫代为代言'}
@@ -597,6 +684,7 @@ function openWife(){
     });
     pLater(function(){
       pShowCard('wife.webp','我的爱妻 · 杠杠','山河万里，万般偏爱，只予你一人');
+      pShowAsk(true);
     }, seq.length*700);
   }, 1200);
 }
@@ -657,6 +745,15 @@ fillDays();
         <div class="photo-cap">
           <div class="cap-main" id="capMain"></div>
           <div class="cap-sub" id="capSub"></div>
+          <div class="ask-row" id="askRow" style="display:none">
+            <div class="ask-q">我家妻好看吗？</div>
+            <div class="ask-btns">
+              <button type="button" class="ask-yes" id="yesBtn" onclick="askSayYes()">好看 ❤️</button>
+              <button type="button" class="ask-no" id="noBtn" onclick="askNo()">不好看 😢</button>
+            </div>
+            <div class="ask-count" id="askCount"></div>
+          </div>
+          <div class="ask-done" id="askDone" style="display:none"></div>
         </div>
       </div>
     </div>
