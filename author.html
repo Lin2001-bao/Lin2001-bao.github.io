@@ -358,8 +358,8 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
 /* 好看/不好看 躲不掉互动 */
 .ask-row{margin-top:15px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .ask-q{font-family:"Noto Serif SC",serif;font-size:1rem;letter-spacing:.06em;color:#ffe9b8;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.ask-btns{position:relative;display:flex;gap:14px;align-items:center;justify-content:center;min-height:44px}
-.ask-yes{padding:10px 24px;border:none;border-radius:50px;font-size:.9rem;font-weight:600;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#ff6b8b,#ff9eb8);box-shadow:0 5px 16px rgba(255,107,139,.45);transition:transform .25s ease,box-shadow .25s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ask-btns{position:relative;display:flex;gap:24px;align-items:center;justify-content:center;min-height:52px}
+.ask-yes{padding:10px 24px;border:none;border-radius:50px;font-size:.9rem;font-weight:600;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#ff6b8b,#ff9eb8);box-shadow:0 5px 16px rgba(255,107,139,.45);transform-origin:center center;transition:transform .25s ease,box-shadow .25s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ask-yes:hover{box-shadow:0 8px 24px rgba(255,107,139,.6)}
 .ask-no{padding:10px 20px;border:none;border-radius:50px;font-size:.85rem;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#8a8699,#b3afc0);box-shadow:0 5px 14px rgba(0,0,0,.3);transition:left .12s ease,top .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:90}
 .ask-no.runaway{position:fixed;margin:0}
@@ -612,7 +612,7 @@ function askEscape(){
   n.style.top=(pad+Math.random()*(maxY-pad))+'px';
 }
 function bumpYes(){
-  yesScale=Math.min(1.6,yesScale+0.18);
+  yesScale=Math.min(2.0,yesScale+0.32);
   document.getElementById('yesBtn').style.transform='scale('+yesScale.toFixed(2)+')';
 }
 function askCountText(){
@@ -659,6 +659,14 @@ function heartRain(){
 document.addEventListener('mousemove',function(e){ askNear(e.clientX,e.clientY); });
 document.addEventListener('touchstart',function(e){ if(e.touches[0]) askNear(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
 document.addEventListener('touchmove',function(e){ if(e.touches[0]) askNear(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+(function(){
+  var n=document.getElementById('noBtn');
+  if(!n) return;
+  n.addEventListener('touchstart',function(e){ e.preventDefault(); askNo(); },{passive:false});
+  n.addEventListener('touchmove',function(e){ e.preventDefault(); },{passive:false});
+  n.addEventListener('touchend',function(e){ e.preventDefault(); },{passive:false});
+  n.addEventListener('touchcancel',function(e){ e.preventDefault(); },{passive:false});
+})();
 var CAT_LIST=[
   {img:'cat1.webp', main:'作者正在闭关调息', sub:'无事勿扰，惊扰到他修炼，后果自负'},
   {img:'cat2.webp', main:'摸鱼间隙，作者陷入沉思', sub:'今日份的忧郁，已由小猫代为代言'}
