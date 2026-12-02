@@ -612,7 +612,7 @@ function cpBurst(){
     (function(el){ setTimeout(function(){el.remove();},1000); })(p);
   }
 }
-function toggleCp(){var show=document.body.classList.toggle('show-cp');if(window.cpToggleMusic)window.cpToggleMusic(show);}
+function toggleCp(){var show=document.body.classList.toggle('show-cp');if(window.cpToggleMusic)window.cpToggleMusic(show);if(show){setTimeout(function(){var t=document.querySelector('.ava-wrap')||document.querySelector('.profile');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},80);}}
 function openCup(){cpBurst();document.getElementById('cupMask').classList.add('open');fillDays();}
 function closeCup(){document.getElementById('cupMask').classList.remove('open');}
 function maskClose(e){if(e.target.id==='cupMask')closeCup();}
