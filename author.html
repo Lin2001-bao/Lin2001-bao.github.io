@@ -365,6 +365,7 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
 .ask-yes:hover{box-shadow:0 8px 24px rgba(255,107,139,.6)}
 .ask-no{padding:10px 20px;border:none;border-radius:50px;font-size:.85rem;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(45deg,#8a8699,#b3afc0);box-shadow:0 5px 14px rgba(0,0,0,.3);transition:left .12s ease,top .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:90}
 .ask-no.runaway{position:fixed;margin:0}
+.cup-close.runaway{position:fixed;margin:0;z-index:80}
 .ask-count{font-size:.72rem;color:rgba(232,228,247,.6);min-height:1em}
 .ask-done{margin-top:15px;font-family:"Noto Serif SC",serif;font-size:1rem;color:#ffd9e6;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .emoji-burst{position:fixed;z-index:95;font-size:28px;pointer-events:none;animation:burstPop 1s ease forwards}
@@ -599,6 +600,8 @@ function pResetAsk(){
   var y=document.getElementById('yesBtn'), n=document.getElementById('noBtn');
   y.style.transform='';
   n.classList.remove('runaway'); n.style.position=''; n.style.left=''; n.style.top='';
+  var x=document.getElementById('photoCloseX');
+  if(x){ x.classList.remove('runaway'); x.style.position=''; x.style.left=''; x.style.top=''; }
   document.getElementById('askRow').style.display='none';
   document.getElementById('askDone').style.display='none';
   document.getElementById('askCount').textContent='';
@@ -637,6 +640,17 @@ function askNo(){
   if(askSolved) return;
   var now=Date.now(); if(now-lastEscape<150) return; lastEscape=now;
   askAttempts++; askCountText(); askEscape(); bumpYes(); emojiBurst();
+}
+function photoCloseXRunaway(){
+  if(askSolved) return;
+  var now=Date.now(); if(now-lastEscape<150) return; lastEscape=now;
+  askAttempts++; askCountText(); emojiBurst();
+  var x=document.getElementById('photoCloseX'), pad=16;
+  var maxX=Math.max(pad,window.innerWidth-x.offsetWidth-pad);
+  var maxY=Math.max(pad,window.innerHeight-x.offsetHeight-pad);
+  x.classList.add('runaway');
+  x.style.left=(pad+Math.random()*(maxX-pad))+'px';
+  x.style.top=(pad+Math.random()*(maxY-pad))+'px';
 }
 function askSayYes(){
   if(askSolved) return; askSolved=true;
@@ -756,7 +770,7 @@ fillDays();
         <div class="count" id="countNum"></div>
       </div>
       <div class="photo-card" id="photoCard" style="display:none">
-        <button class="cup-close" onclick="closePhoto()" aria-label="关闭">✕</button>
+        <button class="cup-close" id="photoCloseX" onclick="photoCloseXRunaway()" aria-label="关闭">✕</button>
         <img id="photoImg" src="" alt="照片">
         <div class="photo-cap">
           <div class="cap-main" id="capMain"></div>
