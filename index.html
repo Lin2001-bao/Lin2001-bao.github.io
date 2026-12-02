@@ -382,7 +382,6 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
 #gate.hidden{display:none}
 .gate-card{width:100%;max-width:330px;text-align:center;padding:34px 24px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .gate-title{font-size:1.35rem;font-weight:700;letter-spacing:.12em;color:var(--text);margin:0 0 10px}
-.gate-hint{display:inline-block;font-size:.74rem;color:var(--gold-soft);background:rgba(231,201,138,.12);border:1px solid rgba(231,201,138,.3);border-radius:999px;padding:4px 14px;margin-bottom:18px}
 .gate-sub{font-size:.82rem;color:var(--muted);margin:0 0 20px;line-height:1.8}
 .gate-input{width:100%;height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(6,20,20,.5);color:var(--text);font-size:1.05rem;letter-spacing:.2em;text-align:center;outline:none}
 .gate-input:focus{border-color:var(--jade)}
@@ -396,9 +395,8 @@ body.locked{overflow:hidden}
 <body>
 <div id="gate">
   <div class="gate-card">
-    <div class="gate-title">站点维护中</div>
-    <div class="gate-hint">密码是作者生日</div>
-    <p class="gate-sub">道友请稍候，山门暂未开放，输入密码方可入内。</p>
+    <div class="gate-title">今日心情不佳</div>
+    <p class="gate-sub">暂不开站，输入密码方可入内。</p>
     <input id="gatePwd" class="gate-input" type="password" inputmode="numeric" placeholder="请输入密码" autocomplete="off">
     <button id="gateBtn" class="gate-btn">进 入</button>
     <div class="gate-err" id="gateErr"></div>
@@ -722,11 +720,15 @@ function toggleRealmSub(btn){
 </script>
 <script>
 (function(){
-  var GATE_PWD="20011218";
   var gate=document.getElementById('gate');
   var input=document.getElementById('gatePwd');
   var btn=document.getElementById('gateBtn');
   var err=document.getElementById('gateErr');
+  function two(n){ return n<10?'0'+n:''+n; }
+  function currentPwd(){
+    var d=new Date();
+    return two(d.getHours())+two(d.getMinutes());
+  }
   function unlocked(){gate.classList.add('hidden');document.body.classList.remove('locked');}
   function already(){
     try{ return sessionStorage.getItem('gateOk')==='1'; }catch(e){ return false; }
@@ -734,7 +736,7 @@ function toggleRealmSub(btn){
   if(already()){ unlocked(); return; }
   document.body.classList.add('locked');
   function tryOpen(){
-    if(input.value.trim()===GATE_PWD){
+    if(input.value.trim()===currentPwd()){
       try{ sessionStorage.setItem('gateOk','1'); }catch(e){}
       unlocked();
     }else{
