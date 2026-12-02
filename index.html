@@ -348,7 +348,7 @@ tbody tr:hover{background:rgba(95,214,176,.09)}
 .ai-typing{font-size:.78rem;color:rgba(232,250,244,.6)}
 
 /* ===== 添加答案：悬浮加号 + 弹窗 ===== */
-#addFab{position:fixed;right:18px;bottom:26px;z-index:130;width:54px;height:54px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.7rem;line-height:1;color:#03150f;background:linear-gradient(160deg,var(--jade-soft),var(--gold-soft));box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s}
+#addFab{position:fixed;right:18px;bottom:26px;z-index:130;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.45rem;line-height:1;color:#03150f;background:linear-gradient(160deg,var(--jade-soft),var(--gold-soft));box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s}
 #addFab:active{transform:scale(.94)}
 #addOverlay{position:fixed;inset:0;z-index:125;display:none;align-items:center;justify-content:center;background:rgba(3,10,12,.62);padding:16px}
 #addOverlay.open{display:flex}
@@ -364,7 +364,16 @@ tbody tr:hover{background:rgba(95,214,176,.09)}
 .add-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .add-row .opt-in{flex:1;min-width:0;padding:11px 12px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font-size:.85rem;outline:none;box-sizing:border-box}
 .add-row .rw-lab{flex:0 0 auto;font-size:.74rem;color:rgba(232,250,244,.8)}
-.add-row .rw-in{flex:0 0 116px;padding:11px 12px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font-size:.85rem;outline:none;box-sizing:border-box;appearance:none}
+.add-row .dd{flex:0 0 116px;position:relative}
+.dd-btn{width:100%;padding:11px 12px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font-size:.85rem;outline:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer}
+.dd-btn::after{content:'▾';opacity:.55;font-size:.7rem}
+.dd-menu{position:fixed;z-index:140;display:none;background:#0f201d;border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.45);max-height:216px;overflow-y:auto}
+.dd.open .dd-menu{display:block}
+.dd-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:.85rem;color:#e8f6f1;cursor:pointer;white-space:nowrap}
+.dd-item:active{background:rgba(255,255,255,.08)}
+.dd-item.sel{color:#f3e0b6}
+.dd-item .dot{flex:0 0 16px;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.dd-item.sel .dot{border-color:#f3e0b6;background:radial-gradient(circle,#f3e0b6 42%,transparent 46%)}
 .add-submit{width:100%;padding:12px;border:0;border-radius:999px;cursor:pointer;font-size:.9rem;letter-spacing:.05em;color:#03150f;font-weight:600;background:linear-gradient(160deg,var(--jade-soft),var(--gold-soft))}
 .add-tip{text-align:center;font-size:.72rem;margin-top:10px;min-height:1em;color:#f3e0b6}
 footer{
@@ -450,7 +459,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     <div class="add-card">
       <button class="add-close" id="addClose" type="button" title="关闭">✕</button>
       <h3>添加新答案</h3>
-      <p class="add-note">为防止有人乱添加，新添加的需要审核通过才会显示，可联系作者快速审核。会玩id：<b>admin_0</b></p>
+      <p class="add-note">为防止有人乱添加，新添加的需要审核通过才会显示，可联系作者快速审核。会玩id：<b>Soi666</b></p>
       <div class="add-field">
         <label>问题描述</label>
         <textarea id="addQ" placeholder="输入新问题描述"></textarea>
@@ -458,25 +467,21 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
       <div class="add-row">
         <input class="opt-in" id="addA" type="text" placeholder="请输入选项A" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <select class="rw-in" id="addRA"></select>
+        <div class="dd" id="addRA"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
       </div>
       <div class="add-row">
         <input class="opt-in" id="addB" type="text" placeholder="请输入选项B" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <select class="rw-in" id="addRB"></select>
+        <div class="dd" id="addRB"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
       </div>
       <div class="add-row">
         <input class="opt-in" id="addC" type="text" placeholder="请输入选项C（选填）" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <select class="rw-in" id="addRC"></select>
+        <div class="dd" id="addRC"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
       </div>
       <div class="add-row">
         <span class="rw-lab">正确选项</span>
-        <select class="rw-in" id="addAns">
-          <option value="A">A</option>
-          <option value="B">B</option>
-          <option value="C">C</option>
-        </select>
+        <div class="dd" id="addAns"><button type="button" class="dd-btn" data-value="A">A</button><div class="dd-menu"></div></div>
       </div>
       <div class="add-actions">
         <button class="add-submit" id="addSubmit" type="button">添加</button>
@@ -610,27 +615,62 @@ function toggleRealmSub(btn){
   var fab=document.getElementById('addFab');
   var ov=document.getElementById('addOverlay');
   function open(){ov.classList.add('open');}
-  function close(){ov.classList.remove('open');}
+  function close(){ov.classList.remove('open');if(typeof closeAllDD==='function')closeAllDD();}
   fab.addEventListener('click',open);
   document.getElementById('addClose').addEventListener('click',close);
   ov.addEventListener('click',function(e){if(e.target===ov)close();});
   var REWARDS=['未知/无','聚灵丹','元气丹','挑战贴','修为','扣修为','幽冥唤妖铃','仙工镐'];
-  ['addRA','addRB','addRC'].forEach(function(id){
-    var el=document.getElementById(id);
-    REWARDS.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r;el.appendChild(o);});
-  });
-  function val(id){return document.getElementById(id).value.trim();}
+  function closeAllDD(){Array.prototype.forEach.call(document.querySelectorAll('.dd.open'),function(b){b.classList.remove('open');});}
+  function setupDD(id,options,def){
+    var box=document.getElementById(id);
+    var btn=box.querySelector('.dd-btn');
+    var menu=box.querySelector('.dd-menu');
+    options.forEach(function(r){
+      var it=document.createElement('div');
+      it.className='dd-item'+(r===def?' sel':'');
+      var t=document.createElement('span');t.textContent=r;
+      var d=document.createElement('span');d.className='dot';
+      it.appendChild(t);it.appendChild(d);
+      it.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        btn.dataset.value=r;btn.textContent=r;
+        Array.prototype.forEach.call(menu.children,function(x){x.classList.remove('sel');});
+        it.classList.add('sel');closeAllDD();
+      });
+      menu.appendChild(it);
+    });
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var isOpen=box.classList.contains('open');
+      closeAllDD();
+      if(!isOpen){
+        var rect=btn.getBoundingClientRect();
+        menu.style.left=rect.left+'px';
+        menu.style.width=rect.width+'px';
+        menu.style.top=Math.min(rect.bottom+6,window.innerHeight-220)+'px';
+        box.classList.add('open');
+      }
+    });
+  }
+  document.addEventListener('click',closeAllDD);
+  setupDD('addRA',REWARDS,'未知/无');
+  setupDD('addRB',REWARDS,'未知/无');
+  setupDD('addRC',REWARDS,'未知/无');
+  setupDD('addAns',['A','B','C'],'A');
+  function inVal(id){return document.getElementById(id).value.trim();}
+  function ddVal(id){var b=document.querySelector('#'+id+' .dd-btn');return b?b.dataset.value.trim():'';}
   document.getElementById('addSubmit').addEventListener('click',function(){
-    var q=val('addQ'),a=val('addA'),b=val('addB'),c=val('addC'),ans=val('addAns');
+    var q=inVal('addQ'),a=inVal('addA'),b=inVal('addB'),c=inVal('addC'),ans=ddVal('addAns');
     var tip=document.getElementById('addTip');
     if(!q){tip.textContent='请填写问题描述';return;}
     if(!a||!b){tip.textContent='选项 A、B 为必填';return;}
-    var item={q:q,opts:[{label:'A',text:a,reward:val('addRA')},{label:'B',text:b,reward:val('addRB')}],ans:ans,ts:Date.now()};
-    if(c){item.opts.push({label:'C',text:c,reward:val('addRC')});}
+    var item={q:q,opts:[{label:'A',text:a,reward:ddVal('addRA')},{label:'B',text:b,reward:ddVal('addRB')}],ans:ans,ts:Date.now()};
+    if(c){item.opts.push({label:'C',text:c,reward:ddVal('addRC')});}
     var list=[];try{list=JSON.parse(localStorage.getItem('pendingAnswers')||'[]');}catch(e){list=[];}
     list.push(item);localStorage.setItem('pendingAnswers',JSON.stringify(list));
     tip.textContent='已提交，待作者审核';
     ['addQ','addA','addB','addC'].forEach(function(id){document.getElementById(id).value='';});
+    closeAllDD();
     setTimeout(close,900);
   });
 })();
