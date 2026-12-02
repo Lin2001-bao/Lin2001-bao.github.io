@@ -484,19 +484,6 @@ body.show-cp .float-motes{display:block !important}
   100%{transform:translateY(100vh) translateX(20px) rotate(360deg)}
 }
 
-/* 音乐按钮 */
-#musicBtn{position:fixed;right:14px;bottom:18px;z-index:30;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#ff9ed2,#8f7bff);box-shadow:0 5px 13px rgba(150,110,255,.5),inset 0 0 0 2px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease,background .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
-#musicBtn .note{width:16px;height:16px;fill:#fff;transition:opacity .25s ease,transform .25s ease}
-#musicBtn.on{animation:mBreathe 2.4s ease-in-out infinite}
-#musicBtn.on .note{animation:mSpin 3.2s linear infinite}
-#musicBtn.on::before,#musicBtn.on::after{content:"♪";position:absolute;top:6px;font-size:10px;color:#fff;pointer-events:none;opacity:0}
-#musicBtn.on::before{left:6px;animation:mFloat 2.6s ease-out infinite}
-#musicBtn.on::after{right:6px;animation:mFloat 2.6s ease-out 1.3s infinite}
-#musicBtn.off{background:linear-gradient(135deg,#5a5470,#3d3852);box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#musicBtn.off .note{opacity:.5}
-@keyframes mBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-@keyframes mSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes mFloat{0%{opacity:0;transform:translateY(0) scale(.7)}30%{opacity:.95}100%{opacity:0;transform:translateY(-24px) scale(1.15)}}
 
 </style>
 <style id="contrast-fix">
@@ -625,7 +612,7 @@ function cpBurst(){
     (function(el){ setTimeout(function(){el.remove();},1000); })(p);
   }
 }
-function toggleCp(){document.body.classList.toggle('show-cp');}
+function toggleCp(){var show=document.body.classList.toggle('show-cp');if(window.cpToggleMusic)window.cpToggleMusic(show);}
 function openCup(){cpBurst();document.getElementById('cupMask').classList.add('open');fillDays();}
 function closeCup(){document.getElementById('cupMask').classList.remove('open');}
 function maskClose(e){if(e.target.id==='cupMask')closeCup();}
@@ -903,41 +890,23 @@ fillDays();
   });
 })();
 </script>
-<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<button id="musicBtn" class="off" aria-label="开启音乐">
-  <svg class="note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
-</button>
+<audio id="bgm" src="music.mp3" preload="auto"></audio>
 <script>
 (function(){
   var audio=document.getElementById('bgm');
-  var btn=document.getElementById('musicBtn');
-  if(!audio||!btn)return;
+  if(!audio)return;
   audio.volume=0.30;
   audio.currentTime=0;
-  function tryPlay(){ var p=audio.play(); if(p&&p.catch){p.catch(function(){});} }
-  tryPlay();
-  function setState(){
-    if(audio.paused){
-      btn.classList.remove('on');btn.classList.add('off');
-      btn.setAttribute('aria-label','开启音乐');
-    }else{
-      btn.classList.add('on');btn.classList.remove('off');
-      btn.setAttribute('aria-label','关闭音乐');
-    }
-  }
-  btn.addEventListener('click',function(){
-    if(audio.paused){audio.play().catch(function(){});}else{audio.pause();}
-  });
-  audio.addEventListener('play',setState);
-  audio.addEventListener('pause',setState);
+  function playBgm(){audio.currentTime=0;audio.play().catch(function(){});}
   function stopBgm(){audio.pause();}
+  window.cpToggleMusic=function(show){ if(show){playBgm();}else{stopBgm();} };
+  audio.addEventListener('ended',function(){audio.pause();});
   var back=document.querySelector('.back');
   if(back){back.addEventListener('click',stopBgm);}
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopBgm();});
   window.addEventListener('pagehide',stopBgm);
   window.addEventListener('beforeunload',stopBgm);
   window.addEventListener('pageshow',function(e){if(e.persisted)stopBgm();});
-  setState();
 })();
 </script>
 </body>
