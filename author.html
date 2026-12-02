@@ -307,17 +307,17 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
 .cp-line .cp-heart{color:#ff9db8;text-shadow:0 0 10px rgba(255,150,180,.6)}
 .cp-line #cpDays{color:#ffe3a6;font-weight:700}
 
-/* 星光分隔线 */
-.psplit{height:12px;margin:18px auto 14px;max-width:320px;display:flex;align-items:center;justify-content:center;gap:10px}
-.psplit::before,.psplit::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(231,201,138,.4))}
-.psplit::after{background:linear-gradient(90deg,rgba(231,201,138,.4),transparent)}
-.psplit .pstar{width:5px;height:5px;border-radius:50%;background:#ffe9c4;box-shadow:0 0 8px rgba(255,220,170,.85)}
-.psplit .pstar.mid{width:6px;height:6px}
+/* 纤细渐变分隔线 */
+.psplit{height:14px;margin:16px auto 12px;max-width:280px;display:flex;align-items:center;justify-content:center;gap:12px}
+.psplit::before,.psplit::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(214,196,255,.38))}
+.psplit::after{background:linear-gradient(90deg,rgba(214,196,255,.38),transparent)}
+.psplit .pstar{width:3px;height:3px;border-radius:50%;background:#e6d6ff;box-shadow:0 0 7px rgba(214,196,255,.8)}
+.psplit .pstar.mid{width:5px;height:5px;background:#ffe9f2;box-shadow:0 0 9px rgba(255,220,242,.9)}
 
 /* 情侣宣言 + 淡英文 */
 .cp-quote{text-align:center;margin:0 auto 16px;line-height:1.7}
-.quote-cn{font-family:"Noto Serif SC",serif;font-size:.95rem;letter-spacing:.14em;color:#f3e6c9;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.quote-en{font-size:.66rem;letter-spacing:.18em;color:rgba(226,214,247,.5);margin-top:4px}
+.quote-cn{font-family:"Noto Serif SC",serif;font-size:1rem;letter-spacing:.2em;color:#f6ecdf;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.quote-en{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(226,214,247,.42);margin-top:6px}
 
 /* 徽章点击星尘爆发（CSS 光点/星芒，无 emoji） */
 .cp-particle{position:fixed;z-index:96;pointer-events:none;border-radius:50%;animation:cpBurst .95s cubic-bezier(.16,.7,.3,1) forwards}
@@ -330,14 +330,6 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
   0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
   100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}
 }
-
-/* 头像脚下同心光环 */
-.ava-col::before{
-  content:"";position:absolute;left:50%;bottom:-15px;width:80px;height:16px;z-index:0;pointer-events:none;
-  border-radius:50%;background:radial-gradient(closest-side,rgba(190,160,255,.34),rgba(190,160,255,0) 76%);
-  filter:blur(1px);animation:ringBreath 3.2s ease-in-out infinite;
-}
-@keyframes ringBreath{0%,100%{opacity:.5;transform:translateX(-50%) scale(.9)}50%{opacity:.9;transform:translateX(-50%) scale(1.08)}}
 
 /* 徽章常驻旋转星光环 */
 .cp-orbit{position:absolute;inset:-11px;z-index:0;pointer-events:none;animation:ringspin 16s linear infinite}
@@ -356,11 +348,11 @@ footer .credits-link{color:inherit;text-decoration:underline;text-underline-offs
   100%{transform:translateY(-118px) translateX(var(--sway,0px));opacity:0}
 }
 
-/* 宣言下交缠双星 + 落款 */
-.quote-deco{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px}
-.tw-star{font-size:.7rem;color:rgba(231,201,138,.72)}
-.tw-line{width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(231,201,138,.5),transparent)}
-.quote-sig{font-family:"Noto Serif SC",serif;font-size:.72rem;letter-spacing:.32em;color:rgba(226,214,247,.45);margin-top:7px}
+/* 宣言下细线 + 胶囊落款 */
+.quote-deco{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:11px}
+.tw-line{height:1px;width:42px;background:linear-gradient(90deg,transparent,rgba(214,196,255,.5),transparent)}
+.tw-star{display:none}
+.quote-sig{display:inline-block;margin-top:11px;padding:3px 15px;border:1px solid rgba(231,201,138,.26);border-radius:999px;font-family:"Noto Serif SC",serif;font-size:.68rem;letter-spacing:.24em;color:rgba(243,224,182,.82);background:rgba(231,201,138,.06)}
 
 /* 情侣秘密区：默认隐藏，点 footer 爱心展开 */
 .cp-secret{display:none !important}
@@ -553,7 +545,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
     <div class="cp-quote cp-secret">
       <div class="quote-cn">同星之下，岁岁长久</div>
       <div class="quote-en">Eternity in the same star</div>
-      <div class="quote-deco"><span class="tw-star">✦</span><span class="tw-line"></span><span class="tw-star">✦</span></div>
+      <div class="quote-deco"><span class="tw-line"></span></div>
       <div class="quote-sig">幸甚相逢</div>
     </div>
 
