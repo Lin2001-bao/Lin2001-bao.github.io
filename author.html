@@ -813,11 +813,9 @@ fillDays();
   var btn=document.getElementById('musicBtn');
   if(!audio||!btn)return;
   audio.volume=0.30;
+  audio.currentTime=0;
   function tryPlay(){ var p=audio.play(); if(p&&p.catch){p.catch(function(){});} }
   tryPlay();
-  function resumeOnce(){ if(audio.paused){ tryPlay(); } }
-  document.addEventListener('touchstart',resumeOnce);
-  document.addEventListener('click',resumeOnce);
   function setState(){
     if(audio.paused){
       btn.classList.remove('on');btn.classList.add('off');
