@@ -381,7 +381,9 @@ body.show-cp .float-motes{display:block !important}
 @keyframes eggGlow{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
 .egg-card{position:relative;z-index:1;max-width:320px;width:100%;padding:32px 26px 28px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(150,130,210,.16),rgba(70,58,110,.24));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:eggIn .5s cubic-bezier(.16,.7,.3,1)}
 @keyframes eggIn{0%{opacity:0;transform:translateY(16px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.egg-heart{width:27px;height:27px;margin:0 auto 14px;display:block;stroke:#e2d8ff;fill:none;stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(180,150,255,.6))}
+.egg-heart{width:27px;height:27px;margin:0 auto 14px;display:block;stroke:#e2d8ff;fill:none;stroke-width:1.5;transform-origin:center;filter:drop-shadow(0 0 6px rgba(180,150,255,.6))}
+.egg-heart.beat{stroke:#ff5478;fill:rgba(255,84,120,.2);filter:drop-shadow(0 0 8px rgba(255,84,120,.7));animation:heartBeat .45s ease-in-out 3}
+@keyframes heartBeat{0%{transform:scale(1)}30%{transform:scale(1.32)}60%{transform:scale(1)}100%{transform:scale(1)}}
 .egg-title{font-family:"Noto Serif SC",serif;font-size:1.02rem;letter-spacing:.22em;text-indent:.22em;color:#d9ccff;margin-bottom:18px;font-weight:500}
 .egg-text{font-family:"Noto Serif SC",serif;font-size:.9rem;line-height:2.15;color:#ece7f8;letter-spacing:.06em;font-weight:300}
 .egg-line{display:block;width:52px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,rgba(196,178,255,.55),transparent);position:relative}
@@ -630,14 +632,17 @@ function toggleCp(){
   eggBusy=true;
   if(window.cpToggleMusic)window.cpToggleMusic(true);
   var mask=document.getElementById('eggMask');
+  var heart=document.getElementById('eggHeart');
   if(mask)mask.classList.add('open');
+  if(heart){heart.classList.remove('beat');void heart.offsetWidth;heart.classList.add('beat');}
   setTimeout(function(){
     if(mask)mask.classList.remove('open');
+    if(heart)heart.classList.remove('beat');
     document.body.classList.add('show-cp');
     if(window.cpToggleMusic)window.cpToggleMusic(true);
     setTimeout(function(){var t=document.querySelector('.ava-wrap')||document.querySelector('.profile');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},80);
     eggBusy=false;
-  },1900);
+  },1500);
 }
 function openCup(){cpBurst();document.getElementById('cupMask').classList.add('open');fillDays();}
 function closeCup(){document.getElementById('cupMask').classList.remove('open');}
@@ -919,7 +924,7 @@ fillDays();
 <div class="egg-mask" id="eggMask">
   <div class="egg-glow"></div>
   <div class="egg-card">
-    <svg class="egg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="egg-heart" id="eggHeart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
     <div class="egg-title">专属彩蛋</div>
     <div class="egg-text">
       这首歌，是我唱给你的<br>
