@@ -373,6 +373,16 @@ body.show-cp .float-motes{display:block !important}
 .cup-days{position:absolute;top:79%;left:0;right:0;text-align:center;font-family:"Noto Serif SC",serif;color:#fff;letter-spacing:.08em;font-size:.85rem;font-weight:600;text-shadow:0 0 6px rgba(255,157,184,.9),0 0 12px rgba(255,157,184,.6),0 0 20px rgba(255,120,160,.45)}
 .cup-days b{color:#ffe9b8}
 .cup-close{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* 专属彩蛋弹窗 */
+.egg-mask{position:fixed;inset:0;z-index:80;background:rgba(10,8,26,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:22px}
+.egg-mask.open{display:flex}
+.egg-card{max-width:330px;width:100%;padding:34px 26px;border-radius:24px;text-align:center;background:linear-gradient(160deg,rgba(66,32,66,.92),rgba(30,20,48,.94));border:1px solid rgba(255,200,221,.28);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);animation:eggIn .45s cubic-bezier(.16,.7,.3,1)}
+@keyframes eggIn{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.egg-title{font-family:"Noto Serif SC",serif;font-size:1.1rem;letter-spacing:.12em;color:#ffc8dd;margin-bottom:16px}
+.egg-text{font-family:"Noto Serif SC",serif;font-size:.92rem;line-height:2;color:#f8e8ef;letter-spacing:.05em}
+.egg-line{display:block;width:44px;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,rgba(255,200,221,.6),transparent)}
+.egg-foot{display:block;margin-top:14px;color:#f3e0b6;font-size:.88rem;letter-spacing:.08em}
 .wx-mask{position:fixed;inset:0;z-index:70;background:rgba(10,8,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
 .wx-mask.open{display:flex}
 .wx-card{position:relative;max-width:340px;width:100%;background:#141233;border-radius:22px;border:1px solid rgba(231,201,138,.4);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -604,7 +614,27 @@ function cpBurst(){
     (function(el){ setTimeout(function(){el.remove();},1000); })(p);
   }
 }
-function toggleCp(){var show=document.body.classList.toggle('show-cp');if(window.cpToggleMusic)window.cpToggleMusic(show);if(show){setTimeout(function(){var t=document.querySelector('.ava-wrap')||document.querySelector('.profile');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},80);}}
+var eggBusy=false;
+function toggleCp(){
+  if(eggBusy)return;
+  var opened=document.body.classList.contains('show-cp');
+  if(opened){
+    document.body.classList.remove('show-cp');
+    if(window.cpToggleMusic)window.cpToggleMusic(false);
+    return;
+  }
+  eggBusy=true;
+  if(window.cpToggleMusic)window.cpToggleMusic(true);
+  var mask=document.getElementById('eggMask');
+  if(mask)mask.classList.add('open');
+  setTimeout(function(){
+    if(mask)mask.classList.remove('open');
+    document.body.classList.add('show-cp');
+    if(window.cpToggleMusic)window.cpToggleMusic(true);
+    setTimeout(function(){var t=document.querySelector('.ava-wrap')||document.querySelector('.profile');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},80);
+    eggBusy=false;
+  },1900);
+}
 function openCup(){cpBurst();document.getElementById('cupMask').classList.add('open');fillDays();}
 function closeCup(){document.getElementById('cupMask').classList.remove('open');}
 function maskClose(e){if(e.target.id==='cupMask')closeCup();}
@@ -882,6 +912,18 @@ fillDays();
   });
 })();
 </script>
+<div class="egg-mask" id="eggMask">
+  <div class="egg-card">
+    <div class="egg-title">💌 专属彩蛋</div>
+    <div class="egg-text">
+      这首歌，是我唱给你的<br>
+      别直视我的双眼<br>
+      怕你窥见，我为你汹涌却难言的爱意
+      <span class="egg-line"></span>
+      <span class="egg-foot">快来奔赴只属于我们的浪漫吧</span>
+    </div>
+  </div>
+</div>
 <audio id="bgm" src="music.mp3" preload="auto"></audio>
 <script>
 (function(){
