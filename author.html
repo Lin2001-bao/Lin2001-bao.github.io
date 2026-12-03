@@ -382,7 +382,7 @@ body.show-cp .float-motes{display:block !important}
 .egg-card{position:relative;z-index:1;max-width:320px;width:100%;padding:32px 26px 28px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(150,130,210,.16),rgba(70,58,110,.24));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:eggIn .5s cubic-bezier(.16,.7,.3,1)}
 @keyframes eggIn{0%{opacity:0;transform:translateY(16px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .egg-heart{width:27px;height:27px;margin:0 auto 14px;display:block;stroke:#e2d8ff;fill:none;stroke-width:1.5;transform-origin:center;filter:drop-shadow(0 0 6px rgba(180,150,255,.6))}
-.egg-heart.beat{stroke:#ff5478;fill:rgba(255,84,120,.2);filter:drop-shadow(0 0 8px rgba(255,84,120,.7));animation:heartBeat .45s ease-in-out 3}
+.egg-heart.beat{stroke:#ff5478;fill:rgba(255,84,120,.2);filter:drop-shadow(0 0 8px rgba(255,84,120,.7));animation:heartBeat 1.2s ease-in-out 3}
 @keyframes heartBeat{0%{transform:scale(1)}30%{transform:scale(1.32)}60%{transform:scale(1)}100%{transform:scale(1)}}
 .egg-title{font-family:"Noto Serif SC",serif;font-size:1.02rem;letter-spacing:.22em;text-indent:.22em;color:#d9ccff;margin-bottom:18px;font-weight:500}
 .egg-text{font-family:"Noto Serif SC",serif;font-size:.9rem;line-height:2.15;color:#ece7f8;letter-spacing:.06em;font-weight:300}
@@ -642,7 +642,7 @@ function toggleCp(){
     if(window.cpToggleMusic)window.cpToggleMusic(true);
     setTimeout(function(){var t=document.querySelector('.ava-wrap')||document.querySelector('.profile');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},80);
     eggBusy=false;
-  },1500);
+  },3600);
 }
 function openCup(){cpBurst();document.getElementById('cupMask').classList.add('open');fillDays();}
 function closeCup(){document.getElementById('cupMask').classList.remove('open');}
