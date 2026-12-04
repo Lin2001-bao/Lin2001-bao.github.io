@@ -367,13 +367,19 @@ tbody tr:hover{background:rgba(95,214,176,.09)}
 .add-row .dd{flex:0 0 116px;position:relative}
 .dd-btn{width:100%;padding:11px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font-size:.85rem;outline:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer}
 .dd-btn::after{content:'▾';opacity:.55;font-size:.7rem}
-.dd-menu{position:fixed;z-index:140;display:none;background:rgba(10,28,27,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.45);max-height:216px;overflow-y:auto}
-.dd.open .dd-menu{display:block}
-.dd-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:.85rem;color:#e8f6f1;cursor:pointer;white-space:nowrap}
-.dd-item:active{background:rgba(255,255,255,.08)}
-.dd-item.sel{color:#f3e0b6}
-.dd-item .dot{flex:0 0 16px;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
-.dd-item.sel .dot{border-color:#f3e0b6;background:radial-gradient(circle,#f3e0b6 42%,transparent 46%)}
+/* 选择面板 */
+#pickSheet{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(3,10,12,.62);padding:16px}
+#pickSheet.open{display:flex}
+.ps-card{position:relative;width:min(420px,100%);max-height:78vh;overflow-y:auto;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);border:1px solid rgba(255,255,255,.26);box-shadow:0 12px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.05);padding:18px 16px 14px}
+.ps-title{font-family:"Noto Serif SC",serif;text-align:center;font-size:1.05rem;letter-spacing:.06em;color:#f7ecd2;margin:0 0 12px}
+.ps-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;cursor:pointer}
+.ps-item:active{background:rgba(255,255,255,.08)}
+.ps-item+.ps-item{border-top:1px solid rgba(255,255,255,.1)}
+.ps-item .ps-txt{font-size:.9rem;color:#e8f6f1}
+.ps-item .dot{flex:0 0 18px;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.ps-item.sel .dot{border-color:#f3e0b6;background:radial-gradient(circle,#f3e0b6 42%,transparent 46%)}
+.ps-item.sel .ps-txt{color:#f3e0b6}
+.ps-close{position:absolute;top:14px;right:14px;margin:0;width:30px;height:30px;border:0;border-radius:50%;background:rgba(231,201,138,.12);border:1px solid rgba(231,201,138,.3);color:#f3e0b6;font-size:13px;cursor:pointer}
 .add-submit{width:100%;padding:12px;border:0;border-radius:999px;cursor:pointer;font-size:.9rem;letter-spacing:.05em;color:#03150f;font-weight:600;background:linear-gradient(160deg,var(--jade-soft),var(--gold-soft))}
 .add-tip{text-align:center;font-size:.72rem;margin-top:10px;min-height:1em;color:#f3e0b6}
 footer{
@@ -467,26 +473,34 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.045)!important}
       <div class="add-row">
         <input class="opt-in" id="addA" type="text" placeholder="请输入选项A" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <div class="dd" id="addRA"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
+        <div class="dd" id="addRA"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button></div>
       </div>
       <div class="add-row">
         <input class="opt-in" id="addB" type="text" placeholder="请输入选项B" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <div class="dd" id="addRB"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
+        <div class="dd" id="addRB"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button></div>
       </div>
       <div class="add-row">
         <input class="opt-in" id="addC" type="text" placeholder="请输入选项C（选填）" autocomplete="off">
         <span class="rw-lab">奖励</span>
-        <div class="dd" id="addRC"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button><div class="dd-menu"></div></div>
+        <div class="dd" id="addRC"><button type="button" class="dd-btn" data-value="未知/无">未知/无</button></div>
       </div>
       <div class="add-row">
         <span class="rw-lab">正确选项</span>
-        <div class="dd" id="addAns"><button type="button" class="dd-btn" data-value="A">A</button><div class="dd-menu"></div></div>
+        <div class="dd" id="addAns"><button type="button" class="dd-btn" data-value="A">A</button></div>
       </div>
       <div class="add-actions">
         <button class="add-submit" id="addSubmit" type="button">添加</button>
         <div class="add-tip" id="addTip"></div>
       </div>
+    </div>
+  </div>
+
+  <div id="pickSheet">
+    <div class="ps-card">
+      <button class="ps-close" id="psClose" type="button" title="关闭">✕</button>
+      <h3 class="ps-title" id="psTitle">选择奖励</h3>
+      <div id="psList"></div>
     </div>
   </div>
 
@@ -615,50 +629,42 @@ function toggleRealmSub(btn){
   var fab=document.getElementById('addFab');
   var ov=document.getElementById('addOverlay');
   function open(){ov.classList.add('open');}
-  function close(){ov.classList.remove('open');if(typeof closeAllDD==='function')closeAllDD();}
+  function close(){ov.classList.remove('open');closeSheet();}
   fab.addEventListener('click',open);
   document.getElementById('addClose').addEventListener('click',close);
   ov.addEventListener('click',function(e){if(e.target===ov)close();});
   var REWARDS=['未知/无','聚灵丹','元气丹','挑战贴','修为','扣修为','幽冥唤妖铃','仙工镐'];
-  function closeAllDD(){Array.prototype.forEach.call(document.querySelectorAll('.dd.open'),function(b){b.classList.remove('open');});}
-  function setupDD(id,options,def){
-    var box=document.getElementById(id);
-    var btn=box.querySelector('.dd-btn');
-    var menu=box.querySelector('.dd-menu');
+  var sheet=document.getElementById('pickSheet');
+  var psList=document.getElementById('psList');
+  var psTitle=document.getElementById('psTitle');
+  function closeSheet(){sheet.classList.remove('open');}
+  function openPick(title,options,current,onPick){
+    psTitle.textContent=title;
+    psList.innerHTML='';
     options.forEach(function(r){
       var it=document.createElement('div');
-      it.className='dd-item'+(r===def?' sel':'');
-      var t=document.createElement('span');t.textContent=r;
+      it.className='ps-item'+(r===current?' sel':'');
+      var t=document.createElement('span');t.className='ps-txt';t.textContent=r;
       var d=document.createElement('span');d.className='dot';
       it.appendChild(t);it.appendChild(d);
-      it.addEventListener('click',function(ev){
-        ev.stopPropagation();
-        btn.dataset.value=r;btn.textContent=r;
-        Array.prototype.forEach.call(menu.children,function(x){x.classList.remove('sel');});
-        it.classList.add('sel');closeAllDD();
-      });
-      menu.appendChild(it);
+      it.addEventListener('click',function(){onPick(r);closeSheet();});
+      psList.appendChild(it);
     });
-    menu.addEventListener('wheel',function(ev){ev.stopPropagation();});
-    menu.addEventListener('touchmove',function(ev){ev.stopPropagation();});
+    sheet.classList.add('open');
+  }
+  document.getElementById('psClose').addEventListener('click',closeSheet);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
+  function bindDD(id,title,options){
+    var btn=document.querySelector('#'+id+' .dd-btn');
     btn.addEventListener('click',function(ev){
       ev.stopPropagation();
-      var isOpen=box.classList.contains('open');
-      closeAllDD();
-      if(!isOpen){
-        var rect=btn.getBoundingClientRect();
-        menu.style.left=rect.left+'px';
-        menu.style.width=rect.width+'px';
-        menu.style.top=Math.min(rect.bottom+6,window.innerHeight-220)+'px';
-        box.classList.add('open');
-      }
+      openPick(title,options,btn.dataset.value,function(val){btn.dataset.value=val;btn.textContent=val;});
     });
   }
-  document.addEventListener('click',closeAllDD);
-  setupDD('addRA',REWARDS,'未知/无');
-  setupDD('addRB',REWARDS,'未知/无');
-  setupDD('addRC',REWARDS,'未知/无');
-  setupDD('addAns',['A','B','C'],'A');
+  bindDD('addRA','选择奖励',REWARDS);
+  bindDD('addRB','选择奖励',REWARDS);
+  bindDD('addRC','选择奖励',REWARDS);
+  bindDD('addAns','正确选项',['A','B','C']);
   function inVal(id){return document.getElementById(id).value.trim();}
   function ddVal(id){var b=document.querySelector('#'+id+' .dd-btn');return b?b.dataset.value.trim():'';}
   document.getElementById('addSubmit').addEventListener('click',function(){
@@ -672,7 +678,7 @@ function toggleRealmSub(btn){
     list.push(item);localStorage.setItem('pendingAnswers',JSON.stringify(list));
     tip.textContent='已提交，待作者审核';
     ['addQ','addA','addB','addC'].forEach(function(id){document.getElementById(id).value='';});
-    closeAllDD();
+    closeSheet();
     setTimeout(close,900);
   });
 })();
