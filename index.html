@@ -639,6 +639,8 @@ function toggleRealmSub(btn){
       });
       menu.appendChild(it);
     });
+    menu.addEventListener('wheel',function(ev){ev.stopPropagation();});
+    menu.addEventListener('touchmove',function(ev){ev.stopPropagation();});
     btn.addEventListener('click',function(ev){
       ev.stopPropagation();
       var isOpen=box.classList.contains('open');
